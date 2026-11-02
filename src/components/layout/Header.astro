@@ -1,0 +1,307 @@
+---
+import { PRIMARY_NAV } from '../../data/winninghouse';
+import { BRAND_ASSETS } from '../../data/assets';
+import { Calculator, ChevronDown, Menu, X } from '@lucide/astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+---
+
+<header class="sticky top-0 z-50 bg-[#F6F6F7]/80 backdrop-blur-[8px]">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+    <!-- Left Brand Lockup (Exact DockSync Geometric Vermilion Mark + Stacked Wordmark) -->
+    <a
+      href="/"
+      class="inline-flex items-center gap-3 min-h-[44px] py-1 text-[#111113] no-underline whitespace-nowrap"
+      aria-label="Winning House Fulfillment Indonesia — Beranda"
+    >
+      <svg
+        width="38"
+        height="38"
+        viewBox="0 0 38 38"
+        fill="none"
+        class="shrink-0"
+        aria-hidden="true"
+      >
+        <rect width="38" height="38" rx="9" fill="#ED553E" />
+        <path
+          d="M10 26V14.5C10 13.1193 11.1193 12 12.5 12H20.5L15 26H10Z"
+          fill="#FFFFFF"
+        />
+        <path
+          d="M28 12V23.5C28 24.8807 26.8807 26 25.5 26H17.5L23 12H28Z"
+          fill="#FFFFFF"
+          fill-opacity="0.88"
+        />
+      </svg>
+      <div>
+        <div class="font-extrabold text-lg leading-none text-[#111113]">
+          {BRAND_ASSETS.wordmarkText}
+        </div>
+        <div class="font-mono-tabular text-xs tracking-wider uppercase text-[#52525B] mt-1">
+          {BRAND_ASSETS.wordmarkSub}
+        </div>
+      </div>
+    </a>
+
+    <!-- Center Clean Minimalist Navigation with Vermilion "/" Prefixes & Underline Animation (No BG, No Rounded Pill) -->
+    <nav
+      aria-label="Navigasi Utama"
+      class="hidden lg:flex items-center gap-6 xl:gap-8"
+    >
+      {
+        PRIMARY_NAV.map((item) => {
+          const isCurrent =
+            currentPath === item.href ||
+            (item.href !== '/' && currentPath.startsWith(item.href));
+
+          if (item.href === '/gudang/') {
+            return (
+              <div class="relative group" data-gudang-dropdown>
+                <a
+                  href="#gudang-menu"
+                  data-gudang-trigger
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class="nav-link-docksync cursor-pointer"
+                >
+                  <span class="text-[#C83E2B] font-bold" aria-hidden="true">/</span>
+                  <span class="nav-link-label">{item.label}</span>
+                  <ChevronDown class="w-3.5 h-3.5 text-[#71717A] group-hover:text-[#C83E2B] group-hover:rotate-180 transition-transform duration-150" aria-hidden="true" />
+                </a>
+
+                <!-- Precision Dropdown Panel for Dual-Hub Locations -->
+                <div
+                  id="gudang-menu"
+                  data-gudang-panel
+                  class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 top-full pt-2 w-64 z-50"
+                >
+                  <div class="bg-[#FFFFFF] border border-[#E6E6EA] p-3 shadow-[0_12px_28px_rgba(17,17,19,0.08)] divide-y divide-[#E6E6EA]">
+                    <a
+                      href="/gudang/"
+                      aria-current={currentPath === '/gudang/' ? 'page' : undefined}
+                      class="nav-sublink-docksync flex flex-col py-2.5 first:pt-1 last:pb-1 transition-colors"
+                    >
+                      <span class="text-sm font-bold text-[#111113]">
+                        <span class="nav-link-label">Ikhtisar Jaringan Dual-Hub</span>
+                      </span>
+                      <span class="text-xs text-[#52525B] mt-0.5">Peta distribusi &amp; SLA lintas pulau</span>
+                    </a>
+                    <a
+                      href="/gudang/jakarta-timur/"
+                      aria-current={currentPath === '/gudang/jakarta-timur/' ? 'page' : undefined}
+                      class="nav-sublink-docksync flex flex-col py-2.5 first:pt-1 last:pb-1 transition-colors"
+                    >
+                      <span class="text-sm font-bold text-[#111113]">
+                        <span class="nav-link-label">Hub Jakarta Timur</span>
+                      </span>
+                      <span class="text-xs text-[#52525B] mt-0.5">Central Cakung Blok L16 &amp; G2-56</span>
+                    </a>
+                    <a
+                      href="/gudang/surabaya-sidoarjo/"
+                      aria-current={currentPath === '/gudang/surabaya-sidoarjo/' ? 'page' : undefined}
+                      class="nav-sublink-docksync flex flex-col py-2.5 first:pt-1 last:pb-1 transition-colors"
+                    >
+                      <span class="text-sm font-bold text-[#111113]">
+                        <span class="nav-link-label">Hub Surabaya – Sidoarjo</span>
+                      </span>
+                      <span class="text-xs text-[#52525B] mt-0.5">Ramajaya No 3, By Pass Juanda</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <a
+              href={item.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class="nav-link-docksync"
+            >
+              <span class="text-[#C83E2B] font-bold" aria-hidden="true">/</span>
+              <span class="nav-link-label">{item.label}</span>
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Right Action Cluster (Calculator Circle + Clean Text Anchor) -->
+    <div class="hidden lg:flex items-center gap-2.5">
+      <a
+        href="/harga/#simulasi"
+        aria-label="Kalkulator Simulasi Biaya Fulfillment"
+        title="Kalkulator Simulasi Biaya"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#E2E3E7] text-[#111113] hover:border-[#C83E2B] hover:text-[#C83E2B] transition-colors"
+      >
+        <Calculator class="w-4 h-4" stroke-width={2} aria-hidden="true" />
+      </a>
+      <a
+        href="#konsultasi"
+        class="nav-link-docksync font-bold text-[#C83E2B] hover:text-[#B03221]"
+      >
+        <span class="nav-link-label">Konsultasi</span>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      id="mobile-nav-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Buka menu navigasi"
+      class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[#111113]"
+    >
+      <Menu id="icon-menu-open" class="w-5 h-5" stroke-width={2} aria-hidden="true" />
+      <X id="icon-menu-close" class="w-5 h-5 hidden" stroke-width={2} aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden border-t border-[#E6E6EA] bg-[#FFFFFF]"
+  >
+    <div class="mx-auto max-w-[1280px] px-4 py-3 flex flex-col gap-1">
+      <a
+        href="/"
+        aria-current={currentPath === '/' ? 'page' : undefined}
+        data-mobile-nav-link
+        class="nav-link-docksync px-2 text-base font-bold text-[#111113]"
+      >
+        <span class="text-[#C83E2B] font-bold mr-1">/</span>
+        <span class="nav-link-label">Beranda</span>
+      </a>
+      {
+        PRIMARY_NAV.map((item) => {
+          const isCurrent =
+            currentPath === item.href ||
+            (item.href !== '/' && currentPath.startsWith(item.href));
+
+          if (item.href === '/gudang/') {
+            return (
+              <div class="flex flex-col">
+                <a
+                  href="#mobile-gudang-sub"
+                  data-mobile-gudang-toggle
+                  aria-expanded="true"
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class="nav-link-docksync px-2 text-base font-semibold text-[#111113] justify-between"
+                >
+                  <span class="inline-flex items-center">
+                    <span class="text-[#C83E2B] font-bold mr-1">/</span>
+                    <span class="nav-link-label">{item.label}</span>
+                  </span>
+                  <ChevronDown class="w-4 h-4 text-[#71717A]" aria-hidden="true" />
+                </a>
+                <div id="mobile-gudang-sub" class="pl-5 flex flex-col gap-0.5 border-l border-[#E6E6EA] ml-3 my-1">
+                  <a
+                    href="/gudang/"
+                    data-mobile-nav-link
+                    class="nav-link-docksync px-2 min-h-[40px] text-sm font-semibold text-[#52525B]"
+                  >
+                    <span class="nav-link-label">Ikhtisar Jaringan Dual-Hub</span>
+                  </a>
+                  <a
+                    href="/gudang/jakarta-timur/"
+                    data-mobile-nav-link
+                    class="nav-link-docksync px-2 min-h-[40px] text-sm font-semibold text-[#52525B]"
+                  >
+                    <span class="nav-link-label">Hub Jakarta Timur (Cakung)</span>
+                  </a>
+                  <a
+                    href="/gudang/surabaya-sidoarjo/"
+                    data-mobile-nav-link
+                    class="nav-link-docksync px-2 min-h-[40px] text-sm font-semibold text-[#52525B]"
+                  >
+                    <span class="nav-link-label">Hub Surabaya – Sidoarjo (Juanda)</span>
+                  </a>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <a
+              href={item.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              data-mobile-nav-link
+              class="nav-link-docksync px-2 text-base font-semibold text-[#111113]"
+            >
+              <span class="text-[#C83E2B] font-bold mr-1">/</span>
+              <span class="nav-link-label">{item.label}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-nav-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('icon-menu-open');
+  const iconClose = document.getElementById('icon-menu-close');
+
+  // Prevent navigation on desktop & mobile "/ Gudang" hash trigger; toggle dropdown instead
+  const gudangTrigger = document.querySelector<HTMLAnchorElement>('[data-gudang-trigger]');
+  const gudangPanel = document.querySelector<HTMLElement>('[data-gudang-panel]');
+
+  gudangTrigger?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isExpanded = gudangTrigger.getAttribute('aria-expanded') === 'true';
+    gudangTrigger.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+    if (gudangPanel) {
+      gudangPanel.classList.toggle('!visible', !isExpanded);
+      gudangPanel.classList.toggle('!opacity-100', !isExpanded);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node | null;
+    const wrapper = document.querySelector('[data-gudang-dropdown]');
+    if (wrapper && target && !wrapper.contains(target)) {
+      gudangTrigger?.setAttribute('aria-expanded', 'false');
+      gudangPanel?.classList.remove('!visible', '!opacity-100');
+    }
+  });
+
+  const mobileGudangToggle = document.querySelector<HTMLAnchorElement>('[data-mobile-gudang-toggle]');
+  const mobileGudangSub = document.getElementById('mobile-gudang-sub');
+  mobileGudangToggle?.addEventListener('click', (e) => {
+    e.preventDefault();
+    mobileGudangSub?.classList.toggle('hidden');
+  });
+
+  if (toggleBtn && drawer && iconOpen && iconClose) {
+    const closeMenu = () => {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      drawer.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        closeMenu();
+      } else {
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        drawer.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      }
+    });
+
+    drawer.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+  }
+</script>

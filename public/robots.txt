@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://winninghouse.id/sitemap-index.xml

@@ -1,0 +1,61 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { PROBLEM_SOLUTIONS } from '../../data/winninghouse';
+import { BRAND_ASSETS } from '../../data/assets';
+---
+
+<section class="py-16 lg:py-24 bg-[#F6F6F7]" data-reveal>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <!-- Exact DockSync Section 3 Split: Left Frameless 3D Isometric WMS / Right Minimalist Offer & 4 Solutions -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left: Seamless Frameless 3D Isometric WMS Illustration (5 cols) -->
+      <figure class="lg:col-span-5">
+        <img
+          src={BRAND_ASSETS.isometric.wmsOrderSync.src}
+          alt={BRAND_ASSETS.isometric.wmsOrderSync.alt}
+          width={BRAND_ASSETS.isometric.wmsOrderSync.width}
+          height={BRAND_ASSETS.isometric.wmsOrderSync.height}
+          loading="eager"
+          decoding="async"
+          class="w-full h-[250px] sm:h-[320px] lg:h-[360px] object-contain block mix-blend-multiply select-none"
+        />
+      </figure>
+
+      <!-- Right: Pill Badge + Bold Headline + Minimalist 2x2 Solution Grid (7 cols) -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center rounded-full bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#111113] shadow-[0_1px_6px_rgba(17,17,19,0.04)]">
+            Solusi Operasional Terintegrasi
+          </span>
+          <a href="/tentang/" class="btn-docksync-secondary">
+            Profil, Visi &amp; Nilai Inti
+            <ArrowRight class="w-4 h-4 text-[#C83E2B]" />
+          </a>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111113] leading-[1.15]">
+          Hubungkan Order Marketplace &amp; Ekspedisi dalam Satu Sistem Real-Time.
+        </h2>
+
+        <p class="text-base text-[#52525B] leading-relaxed max-w-[58ch]">
+          Delegasikan manajemen stok, tim packing, dan serah terima kurir ke sistem WMS kami agar Anda fokus penuh pada pertumbuhan penjualan brand.
+        </p>
+
+        <!-- Minimalist 2x2 Solution Bento Cards (Details offloaded to /tentang/ & /layanan/) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          {PROBLEM_SOLUTIONS.map((row) => (
+            <div class="rounded-2xl bg-[#FFFFFF] p-5">
+              <div class="pb-2.5 border-b border-[#E6E6EA]">
+                <div class="text-base font-bold text-[#111113]">{row.solutionTitle}</div>
+                <div class="text-xs font-bold text-[#065F46] mt-0.5">{row.impactMetric}</div>
+              </div>
+              <p class="text-base text-[#52525B] mt-2.5 leading-relaxed">
+                {row.aspect} tanpa biaya tetap bulanan.
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

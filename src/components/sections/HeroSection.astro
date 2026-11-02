@@ -1,0 +1,222 @@
+---
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck } from '@lucide/astro';
+import { HERO_SLIDES } from '../../data/assets';
+---
+
+<section
+  aria-label="Hero Fulfillment Winning House"
+  class="relative bg-[#F6F6F7] pt-3 pb-6 sm:py-8 md:min-h-[780px] lg:min-h-[730px] flex items-center overflow-hidden"
+>
+  <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 relative">
+    <!-- Top DockSync Eyebrow Bar (z-30: Always above background image) -->
+    <div class="relative z-30 flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2 sm:mb-4">
+      <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#141414] text-[#FFFFFF] shrink-0">
+        <ShieldCheck class="w-4 h-4" stroke-width={2} aria-hidden="true" />
+      </span>
+      <span class="inline-flex items-center rounded-full bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#111113] shadow-[0_1px_6px_rgba(17,17,19,0.04)]">
+        Fleksibel · Komunikatif · All-In
+      </span>
+      <span class="hidden sm:inline-block w-14 h-px bg-[#D4D4D8]" aria-hidden="true"></span>
+      <span class="hidden md:inline text-xs font-medium text-[#52525B]">
+        WMS Real-Time Dual-Hub
+      </span>
+    </div>
+
+    <!-- Monumental Full-Width Display Word (z-30: Always ON TOP of the 3D background image, never cut off) -->
+    <div
+      class="relative z-30 display-banner-word w-full text-[clamp(2.35rem,10.2vw,9.15rem)] leading-[0.88] tracking-[-0.03em] select-none mb-3 sm:mb-5 lg:mb-6 pointer-events-none"
+      aria-hidden="true"
+    >
+      FULFILLMENT
+    </div>
+
+    <!-- Lower Hero Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end lg:min-h-[360px]">
+      <!-- Left Editorial Offer Column (z-30: Always above background image) -->
+      <div class="lg:col-span-5 space-y-3.5 sm:space-y-4 lg:pb-8 relative z-30">
+        <h1 class="text-2xl sm:text-3xl lg:text-[38px] font-bold text-[#C83E2B] leading-[1.12]">
+          Jasa Fulfillment E-Commerce Jakarta &amp; Surabaya.
+        </h1>
+
+        <p class="text-base text-[#52525B] leading-[1.6] max-w-[42ch]">
+          Sistem WMS real-time memangkas biaya logistik <strong>hingga 50%</strong> mulai Rp 3.000/pack.
+        </p>
+
+        <!-- DockSync Dual Action Row -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="/harga/#simulasi"
+            class="btn-docksync-primary"
+          >
+            Hitung Biaya
+            <ArrowRight class="w-4 h-4" />
+          </a>
+          <a
+            href="/layanan/"
+            class="btn-docksync-secondary"
+          >
+            Alur WMS
+          </a>
+        </div>
+      </div>
+
+      <!-- BACKGROUND LAYER (z-10: Sits BEHIND z-30 FULFILLMENT text and left column) -->
+      <div
+        id="hero-isometric-stage"
+        aria-live="polite"
+        class="lg:col-span-7 relative lg:absolute lg:right-[-2%] lg:bottom-8 lg:w-[64%] xl:w-[62%] z-10 pointer-events-none"
+      >
+        {HERO_SLIDES.map((slide, idx) => (
+          <div
+            data-hero-slide={idx}
+            data-title={slide.title}
+            data-metric={slide.metricValue}
+            class={idx === 0 ? 'block' : 'hidden'}
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              width={slide.width}
+              height={slide.height}
+              loading="eager"
+              fetchpriority={idx === 0 ? 'high' : 'auto'}
+              decoding="async"
+              class="w-full h-[210px] sm:h-[310px] md:h-[360px] lg:h-[460px] object-contain object-center lg:object-right-bottom block select-none"
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- Right-Bottom Slider Control Dock (z-30: Sits cleanly at bottom-right of Hero) -->
+      <div class="lg:col-span-7 lg:col-start-6 flex items-center justify-between lg:justify-end gap-3 relative z-30">
+        <div class="flex items-center gap-2.5 bg-[#FFFFFF]/90 backdrop-blur-[8px] rounded-full px-4 py-2 shadow-[0_2px_10px_rgba(17,17,19,0.04)]">
+          <div class="flex items-center gap-1.5" aria-label="Indikator Slide">
+            {HERO_SLIDES.map((slide, idx) => (
+              <span
+                data-hero-dot={idx}
+                title={slide.title}
+                class:list={[
+                  'h-2 rounded-full transition-colors duration-150 cursor-pointer',
+                  idx === 0 ? 'w-6 bg-[#C83E2B]' : 'w-2 bg-[#D4D4D8] hover:bg-[#71717A]',
+                ]}
+              />
+            ))}
+          </div>
+          <span id="hero-slide-title" class="hidden sm:inline text-xs font-semibold text-[#111113] max-w-[260px] truncate">
+            {HERO_SLIDES[0].title}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="hero-slide-prev"
+            aria-label="Slide isometrik sebelumnya"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFFFF]/90 backdrop-blur-[8px] text-[#111113] hover:text-[#C83E2B] shadow-[0_2px_10px_rgba(17,17,19,0.04)] transition-colors cursor-pointer"
+          >
+            <ChevronLeft class="w-4 h-4" stroke-width={2} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            id="hero-slide-next"
+            aria-label="Slide isometrik berikutnya"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFFFF]/90 backdrop-blur-[8px] text-[#111113] hover:text-[#C83E2B] shadow-[0_2px_10px_rgba(17,17,19,0.04)] transition-colors cursor-pointer"
+          >
+            <ChevronRight class="w-4 h-4" stroke-width={2} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-dot]'));
+  const prevBtn = document.getElementById('hero-slide-prev');
+  const nextBtn = document.getElementById('hero-slide-next');
+  const titleEl = document.getElementById('hero-slide-title');
+
+  let activeIdx = 0;
+  const AUTO_SLIDE_MS = 4000;
+  let autoSlideTimer: number | undefined;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setSlide(nextIdx: number) {
+    if (!slides.length) return;
+    const normalized = (nextIdx + slides.length) % slides.length;
+    if (normalized === activeIdx) return;
+
+    const currentSlide = slides[activeIdx];
+    const targetSlide = slides[normalized];
+    activeIdx = normalized;
+
+    currentSlide.classList.add('hidden');
+    currentSlide.classList.remove('block');
+    targetSlide.classList.remove('hidden');
+    targetSlide.classList.add('block');
+
+    if (titleEl) titleEl.textContent = targetSlide.dataset.title || '';
+
+    dots.forEach((dot, idx) => {
+      const isSelected = idx === activeIdx;
+      dot.classList.toggle('w-6', isSelected);
+      dot.classList.toggle('bg-[#C83E2B]', isSelected);
+      dot.classList.toggle('w-2', !isSelected);
+      dot.classList.toggle('bg-[#D4D4D8]', !isSelected);
+    });
+
+    if (!prefersReducedMotion) {
+      const img = targetSlide.querySelector('img');
+      if (img) {
+        gsap.fromTo(
+          img,
+          { opacity: 0, y: 10, scale: 0.985 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
+    }
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    if (prefersReducedMotion || slides.length <= 1) return;
+    autoSlideTimer = window.setInterval(() => {
+      setSlide(activeIdx + 1);
+    }, AUTO_SLIDE_MS);
+  }
+
+  function stopAutoSlide() {
+    if (autoSlideTimer !== undefined) {
+      window.clearInterval(autoSlideTimer);
+      autoSlideTimer = undefined;
+    }
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      setSlide(idx);
+      startAutoSlide();
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    setSlide(activeIdx - 1);
+    startAutoSlide();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    setSlide(activeIdx + 1);
+    startAutoSlide();
+  });
+
+  const heroSection = document.querySelector('section[aria-label="Hero Fulfillment Winning House"]');
+  heroSection?.addEventListener('mouseenter', stopAutoSlide);
+  heroSection?.addEventListener('mouseleave', startAutoSlide);
+  heroSection?.addEventListener('focusin', stopAutoSlide);
+  heroSection?.addEventListener('focusout', startAutoSlide);
+
+  startAutoSlide();
+</script>

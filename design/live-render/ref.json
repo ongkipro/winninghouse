@@ -1,0 +1,643 @@
+{
+  "capturedAt": "2026-11-02T08:25:08.458Z",
+  "viewports": {
+    "390": {
+      "url": "http://127.0.0.1:4399/",
+      "width": 390,
+      "height": 18042,
+      "title": "Jasa Fulfillment E-Commerce Jakarta dan Surabaya - Winning House",
+      "headingMax": 24,
+      "type": {
+        "families": [
+          {
+            "v": "Plus Jakarta Sans Variable",
+            "c": 12007
+          },
+          {
+            "v": "JetBrains Mono Variable",
+            "c": 370
+          }
+        ],
+        "sizes": [
+          {
+            "v": "16px",
+            "c": 7331
+          },
+          {
+            "v": "12px",
+            "c": 2731
+          },
+          {
+            "v": "14px",
+            "c": 1316
+          },
+          {
+            "v": "24px",
+            "c": 456
+          },
+          {
+            "v": "20px",
+            "c": 279
+          },
+          {
+            "v": "18px",
+            "c": 221
+          },
+          {
+            "v": "30px",
+            "c": 32
+          },
+          {
+            "v": "39.78px",
+            "c": 11
+          }
+        ],
+        "weights": [
+          {
+            "v": "400",
+            "c": 6876
+          },
+          {
+            "v": "700",
+            "c": 4518
+          },
+          {
+            "v": "600",
+            "c": 751
+          },
+          {
+            "v": "500",
+            "c": 134
+          },
+          {
+            "v": "800",
+            "c": 98
+          }
+        ],
+        "roles": {
+          "a": {
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "26.4px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "h1": {
+            "size": "24px",
+            "weight": "700",
+            "lineHeight": "26.88px",
+            "letterSpacing": "-0.48px",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "p": {
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "25.6px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "h2": {
+            "size": "20px",
+            "weight": "700",
+            "lineHeight": "28px",
+            "letterSpacing": "-0.3px",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "h3": {
+            "size": "24px",
+            "weight": "700",
+            "lineHeight": "32px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "button": {
+            "size": "14px",
+            "weight": "700",
+            "lineHeight": "20px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          }
+        }
+      },
+      "color": {
+        "text": [
+          {
+            "v": "rgb(82, 82, 91)",
+            "c": 6616
+          },
+          {
+            "v": "rgb(17, 17, 19)",
+            "c": 2857
+          },
+          {
+            "v": "rgb(6, 95, 70)",
+            "c": 1170
+          },
+          {
+            "v": "rgb(200, 62, 43)",
+            "c": 717
+          },
+          {
+            "v": "rgb(212, 212, 216)",
+            "c": 570
+          },
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 185
+          }
+        ],
+        "background": [
+          {
+            "v": "rgb(246, 246, 247)",
+            "c": 5408804.5625
+          },
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 4894668.46875
+          },
+          {
+            "v": "rgb(18, 19, 22)",
+            "c": 523380
+          },
+          {
+            "v": "oklab(0.973427 0.000373274 -0.00127012 / 0.8)",
+            "c": 24960
+          },
+          {
+            "v": "rgb(200, 62, 43)",
+            "c": 24925.875
+          }
+        ]
+      },
+      "radius": [
+        {
+          "v": "16px",
+          "c": 34
+        },
+        {
+          "v": "3.35544e+07px",
+          "c": 21
+        },
+        {
+          "v": "12px",
+          "c": 6
+        }
+      ],
+      "sections": [
+        {
+          "tag": "header",
+          "y": 1722,
+          "h": 64,
+          "bg": "oklab(0.973427 0.000373274 -0.00127012 / 0.8)",
+          "cols": 1,
+          "imgs": 4,
+          "heading": null
+        },
+        {
+          "tag": "section",
+          "y": 64,
+          "h": 608,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 9,
+          "heading": {
+            "tag": "h1",
+            "size": "24px",
+            "text": "Jasa Fulfillment E-Commerce Jakarta & Surabaya."
+          }
+        },
+        {
+          "tag": "section",
+          "y": 672,
+          "h": 2269,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 4,
+          "heading": {
+            "tag": "h2",
+            "size": "20px",
+            "text": "Dampak Operasional Terukur bagi Brand E-Commerce"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 2941,
+          "h": 2555,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 2,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "Hubungkan Order Marketplace & Ekspedisi dalam Satu"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 5496,
+          "h": 1748,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 1,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "Standarisasi Operasional dari Inbound hingga Resto"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 7244,
+          "h": 3169,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 2,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "Hanya Bayar Saat Barang Terjual. Tanpa Sewa Gudang"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 10413,
+          "h": 2803,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 4,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "Berdampingan Langsung dengan Hub Pusat Sortir di J"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 13216,
+          "h": 2465,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 0,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "4 Langkah Praktis Memulai Kerjasama"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 15681,
+          "h": 1019,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 1,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "Konsultasikan Skema Gudang Brand Anda"
+          }
+        },
+        {
+          "tag": "footer",
+          "y": 16700,
+          "h": 1342,
+          "bg": "rgb(18, 19, 22)",
+          "cols": 1,
+          "imgs": 1,
+          "heading": null
+        }
+      ]
+    },
+    "1440": {
+      "url": "http://127.0.0.1:4399/",
+      "width": 1440,
+      "height": 9252,
+      "title": "Jasa Fulfillment E-Commerce Jakarta dan Surabaya - Winning House",
+      "headingMax": 38,
+      "type": {
+        "families": [
+          {
+            "v": "Plus Jakarta Sans Variable",
+            "c": 12423
+          },
+          {
+            "v": "JetBrains Mono Variable",
+            "c": 370
+          }
+        ],
+        "sizes": [
+          {
+            "v": "16px",
+            "c": 7518
+          },
+          {
+            "v": "12px",
+            "c": 2966
+          },
+          {
+            "v": "14px",
+            "c": 1310
+          },
+          {
+            "v": "36px",
+            "c": 289
+          },
+          {
+            "v": "18px",
+            "c": 221
+          },
+          {
+            "v": "24px",
+            "c": 173
+          },
+          {
+            "v": "30px",
+            "c": 152
+          },
+          {
+            "v": "20px",
+            "c": 106
+          },
+          {
+            "v": "38px",
+            "c": 47
+          },
+          {
+            "v": "146.4px",
+            "c": 11
+          }
+        ],
+        "weights": [
+          {
+            "v": "400",
+            "c": 7017
+          },
+          {
+            "v": "700",
+            "c": 4556
+          },
+          {
+            "v": "600",
+            "c": 966
+          },
+          {
+            "v": "500",
+            "c": 156
+          },
+          {
+            "v": "800",
+            "c": 98
+          }
+        ],
+        "roles": {
+          "a": {
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "26.4px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "h1": {
+            "size": "38px",
+            "weight": "700",
+            "lineHeight": "42.56px",
+            "letterSpacing": "-0.76px",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "p": {
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "25.6px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "h2": {
+            "size": "24px",
+            "weight": "700",
+            "lineHeight": "32px",
+            "letterSpacing": "-0.36px",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "h3": {
+            "size": "30px",
+            "weight": "700",
+            "lineHeight": "36px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          },
+          "button": {
+            "size": "16px",
+            "weight": "700",
+            "lineHeight": "24px",
+            "letterSpacing": "normal",
+            "family": "Plus Jakarta Sans Variable",
+            "transform": "none"
+          }
+        }
+      },
+      "color": {
+        "text": [
+          {
+            "v": "rgb(82, 82, 91)",
+            "c": 6936
+          },
+          {
+            "v": "rgb(17, 17, 19)",
+            "c": 2915
+          },
+          {
+            "v": "rgb(6, 95, 70)",
+            "c": 1170
+          },
+          {
+            "v": "rgb(200, 62, 43)",
+            "c": 739
+          },
+          {
+            "v": "rgb(212, 212, 216)",
+            "c": 570
+          },
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 185
+          }
+        ],
+        "background": [
+          {
+            "v": "rgb(246, 246, 247)",
+            "c": 9380090.859375
+          },
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 7605343.609375
+          },
+          {
+            "v": "rgb(18, 19, 22)",
+            "c": 771840
+          },
+          {
+            "v": "oklab(0.973427 0.000373274 -0.00127012 / 0.8)",
+            "c": 115200
+          },
+          {
+            "v": "oklab(1 0 5.96046e-8 / 0.9)",
+            "c": 26762.75
+          },
+          {
+            "v": "rgb(200, 62, 43)",
+            "c": 15385.5
+          }
+        ]
+      },
+      "radius": [
+        {
+          "v": "16px",
+          "c": 34
+        },
+        {
+          "v": "3.35544e+07px",
+          "c": 27
+        },
+        {
+          "v": "12px",
+          "c": 6
+        }
+      ],
+      "sections": [
+        {
+          "tag": "header",
+          "y": 404,
+          "h": 80,
+          "bg": "oklab(0.973427 0.000373274 -0.00127012 / 0.8)",
+          "cols": 2,
+          "imgs": 4,
+          "heading": null
+        },
+        {
+          "tag": "section",
+          "y": 80,
+          "h": 730,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 9,
+          "heading": {
+            "tag": "h1",
+            "size": "38px",
+            "text": "Jasa Fulfillment E-Commerce Jakarta & Surabaya."
+          }
+        },
+        {
+          "tag": "section",
+          "y": 810,
+          "h": 961,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 4,
+          "heading": {
+            "tag": "h2",
+            "size": "24px",
+            "text": "Dampak Operasional Terukur bagi Brand E-Commerce"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 1771,
+          "h": 1345,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 2,
+          "heading": {
+            "tag": "h2",
+            "size": "36px",
+            "text": "Hubungkan Order Marketplace & Ekspedisi dalam Satu"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 3116,
+          "h": 755,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 1,
+          "heading": {
+            "tag": "h2",
+            "size": "36px",
+            "text": "Standarisasi Operasional dari Inbound hingga Resto"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 3871,
+          "h": 1655,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 2,
+          "heading": {
+            "tag": "h2",
+            "size": "36px",
+            "text": "Hanya Bayar Saat Barang Terjual. Tanpa Sewa Gudang"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 5525,
+          "h": 1442,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 4,
+          "heading": {
+            "tag": "h2",
+            "size": "36px",
+            "text": "Berdampingan Langsung dengan Hub Pusat Sortir di J"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 6967,
+          "h": 1167,
+          "bg": "rgb(246, 246, 247)",
+          "cols": 1,
+          "imgs": 0,
+          "heading": {
+            "tag": "h2",
+            "size": "30px",
+            "text": "4 Langkah Praktis Memulai Kerjasama"
+          }
+        },
+        {
+          "tag": "section",
+          "y": 8134,
+          "h": 582,
+          "bg": "rgb(255, 255, 255)",
+          "cols": 1,
+          "imgs": 1,
+          "heading": {
+            "tag": "h2",
+            "size": "36px",
+            "text": "Konsultasikan Skema Gudang Brand Anda"
+          }
+        },
+        {
+          "tag": "footer",
+          "y": 8716,
+          "h": 536,
+          "bg": "rgb(18, 19, 22)",
+          "cols": 1,
+          "imgs": 1,
+          "heading": null
+        }
+      ]
+    }
+  }
+}

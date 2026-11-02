@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProblemSolution from '../components/sections/ProblemSolution.astro';
+import OnboardingFaq from '../components/sections/OnboardingFaq.astro';
+import ConsultationCta from '../components/sections/ConsultationCta.astro';
+import { PAGE_SEO } from '../data/seo';
+import { COMPANY_PROFILE } from '../data/winninghouse';
+import { BRAND_ASSETS } from '../data/assets';
+import { ArrowRight, ShieldCheck } from '@lucide/astro';
+---
+
+<BaseLayout seo={PAGE_SEO.tentang}>
+  <!-- DockSync Monumental Hero -->
+  <section class="bg-[#F6F6F7] border-b border-[#E6E6EA] min-h-[580px] md:min-h-[780px] lg:min-h-[680px] flex items-center py-8">
+    <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#141414] text-[#FFFFFF]">
+          <ShieldCheck class="w-4 h-4" stroke-width={2} aria-hidden="true" />
+        </span>
+        <span class="font-mono-tabular text-xs font-bold text-[#111113] uppercase">
+          PT Winning House Fulfillment Indonesia
+        </span>
+      </div>
+
+      <div class="display-banner-word text-[34px] sm:text-[58px] md:text-[78px] lg:text-[98px] select-none mb-2" aria-hidden="true">
+        WINNING HOUSE
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <h1 class="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#C83E2B] leading-[1.15]">
+            Profil Perusahaan, Visi Misi &amp; Nilai Inti.
+          </h1>
+          <p class="text-base text-[#52525B] leading-[1.6] max-w-[50ch]">
+            Mitra fulfillment e-commerce terintegrasi yang membantu UMKM dan local brand memangkas biaya logistik <strong>hingga 50%</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#visi-misi"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#C83E2B] px-6 py-3.5 text-base font-bold text-[#FFFFFF] hover:bg-[#B03221] transition-colors"
+            >
+              Visi, Misi &amp; Nilai Inti
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href="#konsultasi"
+              class="inline-flex items-center min-h-[44px] px-2 text-base font-bold text-[#111113] hover:text-[#C83E2B] underline underline-offset-4"
+            >
+              Hubungi Tim Kami →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <figure class="overflow-hidden rounded-2xl border border-[#E6E6EA] bg-[#FFFFFF]">
+            <img
+              src={BRAND_ASSETS.heroStaging.src}
+              alt={BRAND_ASSETS.heroStaging.alt}
+              width={BRAND_ASSETS.heroStaging.width}
+              height={BRAND_ASSETS.heroStaging.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-[210px] sm:h-[270px] lg:h-[310px] object-cover block"
+            />
+            <figcaption class="px-5 py-2.5 border-t border-[#E6E6EA] bg-[#FFFFFF] flex items-center justify-between text-xs font-mono-tabular text-[#52525B]">
+              <span class="font-bold text-[#C83E2B]">PT WINNING HOUSE FULFILLMENT INDONESIA</span>
+              <span class="font-bold text-[#065F46]">DUAL-HUB NASIONAL</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Profile, Taglines & Vision/Mission Matrix -->
+  <section id="visi-misi" class="py-16 lg:py-20 bg-[#FFFFFF] border-b border-[#E6E6EA]">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-14">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#C83E2B]">
+            / IDENTITAS KORPORAT RESMI
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#111113]">
+            Tentang {COMPANY_PROFILE.legalEntity}
+          </h2>
+          <dl class="divide-y divide-[#E6E6EA] border-t border-b border-[#E6E6EA] text-base bg-[#F6F6F7] px-4">
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-[#52525B]">Nama Brand</dt>
+              <dd class="font-bold text-[#111113] text-right">{COMPANY_PROFILE.brandName}</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-[#52525B]">Badan Hukum</dt>
+              <dd class="font-bold text-[#111113] text-right">{COMPANY_PROFILE.legalEntity}</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-[#52525B]">Bidang Usaha</dt>
+              <dd class="font-medium text-[#111113] text-right">E-Commerce Fulfillment &amp; Logistik</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-[#52525B]">Pernyataan Nilai</dt>
+              <dd class="font-bold text-[#C83E2B] text-right">{COMPANY_PROFILE.coreValueStatement}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#C83E2B]">
+            / LATAR BELAKANG &amp; KOMITMEN EKOSISTEM
+          </div>
+          {COMPANY_PROFILE.aboutParagraphs.map((para) => (
+            <p class="text-base text-[#52525B] leading-relaxed">
+              {para}
+            </p>
+          ))}
+
+          <div class="pt-4 border-t border-[#E6E6EA]">
+            <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#111113] mb-2">
+              VISI PERUSAHAAN:
+            </div>
+            <p class="text-base text-[#111113] leading-relaxed">
+              <strong>{COMPANY_PROFILE.vision}</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Strategic Missions Table -->
+      <table class="w-full text-left border-collapse border-t border-b border-[#E6E6EA] bg-[#FFFFFF]">
+        <thead>
+          <tr class="border-b border-[#E6E6EA] bg-[#F6F6F7]">
+            <th class="py-3.5 px-3 sm:px-4 font-mono-tabular text-xs font-bold text-[#C83E2B] uppercase tracking-wider">Kode Misi</th>
+            <th class="py-3.5 px-3 sm:px-4 text-xs font-bold text-[#111113] uppercase tracking-wider">Pilar Strategis</th>
+            <th class="py-3.5 px-3 sm:px-4 text-xs font-bold text-[#52525B] uppercase tracking-wider">Implementasi Operasional</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E6E6EA]">
+          {COMPANY_PROFILE.missions.map((m) => (
+            <tr class="bg-[#FFFFFF]">
+              <td class="py-4 px-3 sm:px-4 font-mono-tabular text-base font-bold text-[#C83E2B] align-top">{m.code}</td>
+              <td class="py-4 px-3 sm:px-4 text-base font-bold text-[#111113] align-top">{m.title}</td>
+              <td class="py-4 px-3 sm:px-4 text-base text-[#52525B] align-top">{m.detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 Operational Problems + 3 Core Values -->
+  <ProblemSolution />
+
+  <!-- 4-Step Onboarding + FAQ -->
+  <OnboardingFaq />
+
+  <ConsultationCta />
+</BaseLayout>

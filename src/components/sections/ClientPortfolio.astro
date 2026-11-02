@@ -1,0 +1,154 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { CATEGORY_CLUSTERS, CLIENT_BRANDS, COMPANY_PROFILE } from '../../data/winninghouse';
+---
+
+<section id="klien" class="py-16 lg:py-24 bg-[#FFFFFF]" data-reveal>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <!-- Part A: Exact DockSync "Turn Expertise Into Measurable Impact" Bento Row -->
+    <div class="mb-16 lg:mb-20">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center rounded-full bg-[#F6F6F7] px-3.5 py-1 text-xs font-semibold text-[#111113] mb-2">
+            Metrik Operasional Terukur
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#111113]">
+            Efisiensi Biaya &amp; Akurasi SLA untuk Brand E-Commerce
+          </h2>
+        </div>
+        <a
+          href="/klien/"
+          class="btn-docksync-secondary self-start sm:self-auto"
+        >
+          Studi Kasus 9 Brand
+          <ArrowRight class="w-4 h-4 text-[#C83E2B]" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {COMPANY_PROFILE.telemetryStats.map((stat) => (
+          <div class="rounded-2xl bg-[#F6F6F7] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2 pb-3 border-b border-[#E6E6EA]">
+                <span class="font-mono-tabular text-2xl sm:text-3xl font-extrabold text-[#C83E2B]">
+                  {stat.value}
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#065F46] text-right">
+                  {stat.code}
+                </span>
+              </div>
+              <p class="text-base text-[#52525B] mt-3 leading-snug">
+                {stat.detail}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Part B: Clean Minimalist 9-Brand Category Showcase -->
+    <div>
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E6E6EA]">
+        <h3 class="text-xl sm:text-2xl font-bold text-[#111113]">
+          Dipercaya 9 Brand Nasional Lintas Kategori
+        </h3>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori Produk Klien">
+          {CATEGORY_CLUSTERS.map((cluster, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${cluster.id}`}
+              id={`tab-${cluster.id}`}
+              data-category-tab={cluster.id}
+              class={`whitespace-nowrap rounded-full px-4 py-2 min-h-[44px] text-sm font-bold transition-colors cursor-pointer ${
+                index === 0
+                  ? 'bg-[#141414] text-[#FFFFFF]'
+                  : 'bg-[#F6F6F7] text-[#52525B] hover:text-[#111113]'
+              }`}
+            >
+              {cluster.shortLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Category Panels (Clean Image Left + Minimalist Brand Cards Right) -->
+      {CATEGORY_CLUSTERS.map((cluster, index) => {
+        const clusterBrands = CLIENT_BRANDS.filter((b) => b.clusterId === cluster.id);
+        return (
+          <div
+            id={`panel-${cluster.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${cluster.id}`}
+            data-category-panel={cluster.id}
+            class={index === 0 ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-center' : 'hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center'}
+          >
+            <!-- Left: Clean Category Image + Concise Spec Caption -->
+            <figure class="lg:col-span-5 space-y-3">
+              <img
+                src={cluster.image.src}
+                alt={cluster.image.alt}
+                width={cluster.image.width}
+                height={cluster.image.height}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-[220px] sm:h-[250px] object-cover block rounded-2xl bg-[#F6F6F7]"
+              />
+              <figcaption class="px-1 flex items-center justify-between gap-2 text-xs font-bold">
+                <span class="uppercase tracking-wider text-[#C83E2B]">{cluster.label}</span>
+                <span class="text-[#52525B]">{cluster.temperatureSpec}</span>
+              </figcaption>
+            </figure>
+
+            <!-- Right: Ultra-Clean Brand Grid (Detail offloaded to /klien/) -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {clusterBrands.map((brand) => (
+                <a
+                  href="/klien/"
+                  class="group rounded-2xl bg-[#F6F6F7] hover:bg-[#EFEFF2] p-5 flex flex-col justify-between transition-colors"
+                >
+                  <div class="flex items-baseline justify-between gap-2 pb-2.5 border-b border-[#E6E6EA]">
+                    <span class="text-lg font-bold text-[#111113] group-hover:text-[#C83E2B] transition-colors">{brand.name}</span>
+                    <span class="text-xs font-bold text-[#C83E2B]">{brand.industryCategory}</span>
+                  </div>
+                  <p class="text-base text-[#52525B] mt-2.5">
+                    {brand.slaOutcome}
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-category-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-category-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('data-category-tab');
+      if (!targetId) return;
+
+      tabs.forEach((t) => {
+        const isSelected = t.getAttribute('data-category-tab') === targetId;
+        t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        t.classList.toggle('bg-[#141414]', isSelected);
+        t.classList.toggle('text-[#FFFFFF]', isSelected);
+        t.classList.toggle('bg-[#F6F6F7]', !isSelected);
+        t.classList.toggle('text-[#52525B]', !isSelected);
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.getAttribute('data-category-panel') === targetId;
+        panel.classList.toggle('hidden', !isMatch);
+        panel.classList.toggle('grid', isMatch);
+      });
+    });
+  });
+</script>

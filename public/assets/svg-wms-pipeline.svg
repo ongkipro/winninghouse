@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-labelledby="wms-pipeline-title wms-pipeline-desc">
+  <title id="wms-pipeline-title">Alur Operasional End-to-End 5 Tahap Winning House Fulfillment</title>
+  <desc id="wms-pipeline-desc">Diagram skematik 5 tahap operasional mulai dari Inbound dan QC kurang dari 24 jam, Penyimpanan WMS Real-Time FEFO, Picking dan Packing Double Barcode, Dispatch Ekspedisi Malam, hingga Manajemen Retur Otomatis Rp 0.</desc>
+  <style>
+    .bg { fill: #F6F6F3; }
+    .card { fill: #FFFFFF; stroke: #E4E7EC; stroke-width: 1.5; }
+    .card-active { fill: #EFF6FF; stroke: #1D4ED8; stroke-width: 1.5; }
+    .connector { stroke: #CBD5E1; stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+    .step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #1D4ED8; letter-spacing: 0.06em; }
+    .step-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; fill: #0B111E; }
+    .step-sub { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 500; fill: #475467; }
+    .step-badge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; fill: #065F46; }
+    .badge-bg { fill: #ECFDF5; rx: 4px; }
+  </style>
+  <rect width="880" height="240" rx="8" class="bg" />
+
+  <!-- Connectors -->
+  <line x1="172" y1="112" x2="192" y2="112" class="connector" />
+  <line x1="342" y1="112" x2="362" y2="112" class="connector" />
+  <line x1="512" y1="112" x2="532" y2="112" class="connector" />
+  <line x1="682" y1="112" x2="702" y2="112" class="connector" />
+
+  <!-- Stage 01 -->
+  <g transform="translate(22, 24)">
+    <rect width="150" height="192" rx="6" class="card" />
+    <text x="16" y="28" class="step-num">STAGE 01</text>
+    <text x="16" y="54" class="step-title">Inbound &amp; QC</text>
+    <text x="16" y="72" class="step-title">Fisik Awal</text>
+    <text x="16" y="98" class="step-sub">Bongkar kontainer</text>
+    <text x="16" y="114" class="step-sub">20ft/40ft, cek cacat,</text>
+    <text x="16" y="130" class="step-sub">&amp; label barcode SKU.</text>
+    <rect x="16" y="152" width="118" height="24" class="badge-bg" />
+    <text x="24" y="168" class="step-badge">SLA &lt;24 Jam · Rp0</text>
+  </g>
+
+  <!-- Stage 02 -->
+  <g transform="translate(192, 24)">
+    <rect width="150" height="192" rx="6" class="card" />
+    <text x="16" y="28" class="step-num">STAGE 02</text>
+    <text x="16" y="54" class="step-title">Penyimpanan</text>
+    <text x="16" y="72" class="step-title">&amp; Sistem WMS</text>
+    <text x="16" y="98" class="step-sub">Kontrol batch FEFO,</text>
+    <text x="16" y="114" class="step-sub">suhu/kelembaban,</text>
+    <text x="16" y="130" class="step-sub">&amp; sync marketplace.</text>
+    <rect x="16" y="152" width="118" height="24" class="badge-bg" />
+    <text x="24" y="168" class="step-badge">Sewa CBM · Rp 0</text>
+  </g>
+
+  <!-- Stage 03 -->
+  <g transform="translate(362, 24)">
+    <rect width="150" height="192" rx="6" class="card-active" />
+    <text x="16" y="28" class="step-num">STAGE 03 · INTI</text>
+    <text x="16" y="54" class="step-title">Pick &amp; Pack</text>
+    <text x="16" y="72" class="step-title">Double Scan</text>
+    <text x="16" y="98" class="step-sub">Verifikasi 2x barcode,</text>
+    <text x="16" y="114" class="step-sub">gratis bubble wrap,</text>
+    <text x="16" y="130" class="step-sub">polymailer &amp; resi.</text>
+    <rect x="16" y="152" width="118" height="24" class="badge-bg" />
+    <text x="22" y="168" class="step-badge">All-In Rp 3.000</text>
+  </g>
+
+  <!-- Stage 04 -->
+  <g transform="translate(532, 24)">
+    <rect width="150" height="192" rx="6" class="card" />
+    <text x="16" y="28" class="step-num">STAGE 04</text>
+    <text x="16" y="54" class="step-title">Dispatch Hub</text>
+    <text x="16" y="72" class="step-title">Kurir Utama</text>
+    <text x="16" y="98" class="step-sub">Handover langsung</text>
+    <text x="16" y="114" class="step-sub">ke pusat sortir kurir</text>
+    <text x="16" y="130" class="step-sub">hingga malam hari.</text>
+    <rect x="16" y="152" width="118" height="24" class="badge-bg" />
+    <text x="24" y="168" class="step-badge">Same-Day Cutoff</text>
+  </g>
+
+  <!-- Stage 05 -->
+  <g transform="translate(702, 24)">
+    <rect width="156" height="192" rx="6" class="card" />
+    <text x="16" y="28" class="step-num">STAGE 05</text>
+    <text x="16" y="54" class="step-title">Manajemen</text>
+    <text x="16" y="72" class="step-title">Retur &amp; CS 24/7</text>
+    <text x="16" y="98" class="step-sub">QC fisik paket RTO,</text>
+    <text x="16" y="114" class="step-sub">auto-restock layak,</text>
+    <text x="16" y="130" class="step-sub">&amp; bantu klaim kurir.</text>
+    <rect x="16" y="152" width="124" height="24" class="badge-bg" />
+    <text x="24" y="168" class="step-badge">Biaya Retur · Rp 0</text>
+  </g>
+</svg>

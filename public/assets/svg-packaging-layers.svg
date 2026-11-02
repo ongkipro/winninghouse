@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" role="img" aria-labelledby="pkg-layers-title pkg-layers-desc">
+  <title id="pkg-layers-title">Standar 4 Material Packaging Gratis di Setiap Paket Winning House</title>
+  <desc id="pkg-layers-desc">Spesifikasi teknis 4 komponen pengemasan standar yang sudah termasuk dalam biaya All-In Rp 3.000 per pack: Bubble Wrap, Lakban Kuat, Plastik Polymailer Tahan Air, dan Label Resi Thermal Barcode.</desc>
+  <style>
+    .bg { fill: #FFFFFF; stroke: #E4E7EC; stroke-width: 1.5; }
+    .cell { fill: #F6F6F3; stroke: #E4E7EC; stroke-width: 1; }
+    .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #1D4ED8; }
+    .head { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; fill: #0B111E; }
+    .body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 500; fill: #475467; }
+    .free { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #065F46; }
+  </style>
+  <rect width="880" height="220" rx="8" class="bg" />
+
+  <g transform="translate(20, 20)">
+    <rect width="200" height="180" rx="6" class="cell" />
+    <text x="16" y="28" class="num">LAYER 01 · PROTEKSI</text>
+    <text x="16" y="54" class="head">Bubble Wrap</text>
+    <text x="16" y="80" class="body">Pelindung benturan</text>
+    <text x="16" y="98" class="body">berlapis untuk botol</text>
+    <text x="16" y="116" class="body">kaca, cairan &amp; karton.</text>
+    <text x="16" y="156" class="free">TERMASUK · Rp 0</text>
+  </g>
+
+  <g transform="translate(233, 20)">
+    <rect width="200" height="180" rx="6" class="cell" />
+    <text x="16" y="28" class="num">LAYER 02 · SEGEL</text>
+    <text x="16" y="54" class="head">Lakban Presisi</text>
+    <text x="16" y="80" class="body">Perekat daya ikat</text>
+    <text x="16" y="98" class="body">tinggi menjaga paket</text>
+    <text x="16" y="116" class="body">rapat anti-buka paksa.</text>
+    <text x="16" y="156" class="free">TERMASUK · Rp 0</text>
+  </g>
+
+  <g transform="translate(446, 20)">
+    <rect width="200" height="180" rx="6" class="cell" />
+    <text x="16" y="28" class="num">LAYER 03 · OUTER</text>
+    <text x="16" y="54" class="head">Plastik Polymailer</text>
+    <text x="16" y="80" class="body">Kemasan luar tahan air,</text>
+    <text x="16" y="98" class="body">ulet, tidak tembus</text>
+    <text x="16" y="116" class="body">pandang &amp; permanen.</text>
+    <text x="16" y="156" class="free">TERMASUK · Rp 0</text>
+  </g>
+
+  <g transform="translate(659, 20)">
+    <rect width="201" height="180" rx="6" class="cell" />
+    <text x="16" y="28" class="num">LAYER 04 · IDENTITAS</text>
+    <text x="16" y="54" class="head">Label Resi Thermal</text>
+    <text x="16" y="80" class="body">Cetak barcode tajam,</text>
+    <text x="16" y="98" class="body">tahan air, anti-luntur</text>
+    <text x="16" y="116" class="body">saat sortir ekspedisi.</text>
+    <text x="16" y="156" class="free">TERMASUK · Rp 0</text>
+  </g>
+</svg>

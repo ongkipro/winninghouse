@@ -1,0 +1,95 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+const compactStages = [
+  {
+    step: '01',
+    title: 'Inbound & QC',
+    desc: 'Hitung fisik, sortir barang & registrasi barcode.',
+    cost: 'Rp 0 Gratis',
+    sla: 'Input < 24 Jam',
+  },
+  {
+    step: '02',
+    title: 'Stok WMS & FEFO',
+    desc: 'Pantau stok real-time & kontrol masa kedaluwarsa.',
+    cost: 'Rp 0 / CBM',
+    sla: 'Akses Live 24/7',
+  },
+  {
+    step: '03',
+    title: 'Pick & Pack',
+    desc: 'Double barcode scan & 4 lapis proteksi kemasan.',
+    cost: 'Mulai Rp 3.000',
+    sla: 'Akurasi 99.9%',
+  },
+  {
+    step: '04',
+    title: 'Handover Kurir',
+    desc: 'Serah terima langsung ke hub sortir ekspedisi.',
+    cost: 'Direct Hub',
+    sla: 'Pickup s/d Malam',
+  },
+  {
+    step: '05',
+    title: 'Retur & CS 24/7',
+    desc: 'QC ulang paket gagal kirim & restock otomatis.',
+    cost: 'Rp 0 Retur',
+    sla: 'Support 24/7',
+  },
+];
+---
+
+<section id="layanan" class="py-14 lg:py-20 bg-[#FFFFFF]" data-reveal>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <!-- Minimalist DockSync Header Row -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div class="space-y-2">
+        <span class="inline-flex items-center rounded-full bg-[#F6F6F7] px-3.5 py-1 text-xs font-semibold text-[#111113]">
+          5 Tahap Eksekusi WMS
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111113]">
+          Alur Operasional Gudang Terstandarisasi
+        </h2>
+      </div>
+      <a
+        href="/layanan/"
+        class="btn-docksync-secondary self-start sm:self-auto"
+      >
+        Detail SOP 5 Tahap
+        <ArrowRight class="w-4 h-4 text-[#C83E2B]" />
+      </a>
+    </div>
+
+    <!-- 5-Stage Ultra-Concise Bento Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {compactStages.map((stage) => (
+        <a
+          href="/layanan/"
+          class="group rounded-2xl bg-[#F6F6F7] hover:bg-[#EFEFF2] p-5 flex flex-col justify-between transition-colors"
+        >
+          <div>
+            <div class="flex items-baseline justify-between gap-2 pb-3 border-b border-[#E6E6EA]">
+              <span class="font-mono-tabular text-2xl font-extrabold text-[#C83E2B]">
+                {stage.step}
+              </span>
+              <span class="text-xs font-bold text-[#065F46]">
+                {stage.cost}
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-[#111113] group-hover:text-[#C83E2B] mt-3 transition-colors">
+              {stage.title}
+            </h3>
+            <p class="text-base text-[#52525B] mt-1 leading-snug">
+              {stage.desc}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-2.5 border-t border-[#E6E6EA] text-xs font-bold text-[#111113]">
+            {stage.sla}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

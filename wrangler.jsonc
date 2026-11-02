@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "winninghouse",
+  "account_id": "ca58f2ac62b7c66e46e6ce654f585034",
+  "compatibility_date": "2026-10-15",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "winninghouse.id", "custom_domain": true },
+    { "pattern": "www.winninghouse.id", "custom_domain": true }
+  ]
+}

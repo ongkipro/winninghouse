@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import ClientPortfolio from '../components/sections/ClientPortfolio.astro';
+import ProblemSolution from '../components/sections/ProblemSolution.astro';
+import WmsWorkflow from '../components/sections/WmsWorkflow.astro';
+import PricingSimulator from '../components/sections/PricingSimulator.astro';
+import DualHubNetwork from '../components/sections/DualHubNetwork.astro';
+import ConsultationCta from '../components/sections/ConsultationCta.astro';
+import { PAGE_SEO } from '../data/seo';
+---
+
+<BaseLayout seo={PAGE_SEO.home}>
+  <HeroSection />
+  <ClientPortfolio />
+  <ProblemSolution />
+  <WmsWorkflow />
+  <PricingSimulator />
+  <DualHubNetwork />
+  <ConsultationCta />
+</BaseLayout>

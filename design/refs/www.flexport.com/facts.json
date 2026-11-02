@@ -1,0 +1,305 @@
+{
+  "url": "https://www.flexport.com",
+  "capturedAt": "2026-11-02T05:59:04.408Z",
+  "viewports": {
+    "360": {
+      "height": 12952,
+      "title": "Freight Forwarding & Supply Chain Platform | Flexport",
+      "fonts": [
+        {
+          "v": "Zalando Sans-c8107d83ff0d568d",
+          "c": 5027
+        },
+        {
+          "v": "Roboto Mono-e30379de7a9a321f",
+          "c": 810
+        }
+      ],
+      "sizes": [
+        {
+          "v": "20px",
+          "c": 2453
+        },
+        {
+          "v": "16px",
+          "c": 1143
+        },
+        {
+          "v": "14px",
+          "c": 593
+        },
+        {
+          "v": "24px",
+          "c": 424
+        },
+        {
+          "v": "38px",
+          "c": 418
+        },
+        {
+          "v": "6.856px",
+          "c": 219
+        },
+        {
+          "v": "8px",
+          "c": 188
+        },
+        {
+          "v": "12px",
+          "c": 137
+        }
+      ],
+      "palette": {
+        "text": [
+          {
+            "v": "oklch(1 0 0)",
+            "c": 1729
+          },
+          {
+            "v": "oklch(0.089 0.0155 211.91)",
+            "c": 1262
+          },
+          {
+            "v": "oklch(0.464 0 0)",
+            "c": 1188
+          },
+          {
+            "v": "oklch(0 0 0)",
+            "c": 922
+          },
+          {
+            "v": "rgb(57, 65, 77)",
+            "c": 283
+          },
+          {
+            "v": "oklch(0.5624 0 0)",
+            "c": 235
+          }
+        ],
+        "background": [
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 853982
+          },
+          {
+            "v": "rgb(234, 241, 246)",
+            "c": 204219
+          },
+          {
+            "v": "rgb(59, 59, 59)",
+            "c": 4444
+          }
+        ]
+      },
+      "navLabels": [],
+      "buttons": 39,
+      "primaryButtons": 2,
+      "outboundLinks": 43,
+      "images": 86,
+      "h1": {
+        "el": "h1 \"AI-powered logistics for the real world\"",
+        "words": 6,
+        "lines": 3
+      }
+    },
+    "768": {
+      "height": 11549,
+      "title": "Freight Forwarding & Supply Chain Platform | Flexport",
+      "fonts": [
+        {
+          "v": "Zalando Sans-c8107d83ff0d568d",
+          "c": 5027
+        },
+        {
+          "v": "Roboto Mono-e30379de7a9a321f",
+          "c": 806
+        }
+      ],
+      "sizes": [
+        {
+          "v": "20px",
+          "c": 2453
+        },
+        {
+          "v": "18px",
+          "c": 967
+        },
+        {
+          "v": "14px",
+          "c": 593
+        },
+        {
+          "v": "24px",
+          "c": 424
+        },
+        {
+          "v": "52px",
+          "c": 418
+        },
+        {
+          "v": "6.8752px",
+          "c": 219
+        },
+        {
+          "v": "8.0224px",
+          "c": 188
+        },
+        {
+          "v": "16px",
+          "c": 170
+        }
+      ],
+      "palette": {
+        "text": [
+          {
+            "v": "oklch(1 0 0)",
+            "c": 1729
+          },
+          {
+            "v": "oklch(0.089 0.0155 211.91)",
+            "c": 1262
+          },
+          {
+            "v": "oklch(0.464 0 0)",
+            "c": 1184
+          },
+          {
+            "v": "oklch(0 0 0)",
+            "c": 922
+          },
+          {
+            "v": "rgb(57, 65, 77)",
+            "c": 283
+          },
+          {
+            "v": "oklch(0.5624 0 0)",
+            "c": 235
+          }
+        ],
+        "background": [
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 858786
+          },
+          {
+            "v": "rgb(234, 241, 246)",
+            "c": 205357
+          }
+        ]
+      },
+      "navLabels": [],
+      "buttons": 39,
+      "primaryButtons": 2,
+      "outboundLinks": 43,
+      "images": 82,
+      "h1": {
+        "el": "h1 \"AI-powered logistics for the real world\"",
+        "words": 6,
+        "lines": 2
+      }
+    },
+    "1440": {
+      "height": 10264,
+      "title": "Freight Forwarding & Supply Chain Platform | Flexport",
+      "fonts": [
+        {
+          "v": "Zalando Sans-c8107d83ff0d568d",
+          "c": 5027
+        },
+        {
+          "v": "Roboto Mono-e30379de7a9a321f",
+          "c": 867
+        }
+      ],
+      "sizes": [
+        {
+          "v": "20px",
+          "c": 2193
+        },
+        {
+          "v": "18px",
+          "c": 967
+        },
+        {
+          "v": "14px",
+          "c": 639
+        },
+        {
+          "v": "28px",
+          "c": 424
+        },
+        {
+          "v": "52px",
+          "c": 418
+        },
+        {
+          "v": "29.6462px",
+          "c": 260
+        },
+        {
+          "v": "9.56549px",
+          "c": 219
+        },
+        {
+          "v": "11.1616px",
+          "c": 188
+        }
+      ],
+      "palette": {
+        "text": [
+          {
+            "v": "oklch(1 0 0)",
+            "c": 1786
+          },
+          {
+            "v": "oklch(0.089 0.0155 211.91)",
+            "c": 1262
+          },
+          {
+            "v": "oklch(0.464 0 0)",
+            "c": 1188
+          },
+          {
+            "v": "oklch(0 0 0)",
+            "c": 922
+          },
+          {
+            "v": "rgb(57, 65, 77)",
+            "c": 283
+          },
+          {
+            "v": "oklch(0.5624 0 0)",
+            "c": 235
+          }
+        ],
+        "background": [
+          {
+            "v": "rgb(255, 255, 255)",
+            "c": 1662343
+          },
+          {
+            "v": "rgb(234, 241, 246)",
+            "c": 397708
+          }
+        ]
+      },
+      "navLabels": [
+        8,
+        8,
+        9,
+        5,
+        9,
+        7
+      ],
+      "buttons": 45,
+      "primaryButtons": 2,
+      "outboundLinks": 43,
+      "images": 82,
+      "h1": {
+        "el": "h1 \"AI-powered logistics for the real world\"",
+        "words": 6,
+        "lines": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WmsWorkflow from '../components/sections/WmsWorkflow.astro';
+import PackagingLayersSvg from '../components/schematics/PackagingLayersSvg.astro';
+import ConsultationCta from '../components/sections/ConsultationCta.astro';
+import { PAGE_SEO } from '../data/seo';
+import { CATEGORY_CLUSTERS } from '../data/winninghouse';
+import { BRAND_ASSETS } from '../data/assets';
+import { ArrowRight, ShieldCheck } from '@lucide/astro';
+
+const channelSpecs = [
+  { channel: 'Shopee Mall & Star+', syncType: 'Webhook API Real-Time', latency: '< 3 Detik', capability: 'Auto-Pull Order, Cetak Resi Thermal, Lock Stok Flash Sale' },
+  { channel: 'TikTok Shop / Tokopedia', syncType: 'Open API Multi-Warehouse', latency: '< 3 Detik', capability: 'Sinkronisasi Live Shopping, Bundling SKU & Auto-Dispatch' },
+  { channel: 'Lazada & Blibli', syncType: 'REST API Inventory Sync', latency: '< 5 Detik', capability: 'Update Stok Lintas Gudang & Rekonsiliasi Status Pengiriman' },
+  { channel: 'Shopify & WooCommerce', syncType: 'Direct Webhook / Plugin WMS', latency: 'Real-Time', capability: 'Fulfillment Order Website Brand Mandiri, COD & Reguler' },
+];
+---
+
+<BaseLayout seo={PAGE_SEO.layanan}>
+  <!-- DockSync Monumental Hero -->
+  <section class="bg-[#F6F6F7] border-b border-[#E6E6EA] min-h-[580px] md:min-h-[780px] lg:min-h-[680px] flex items-center py-8">
+    <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#141414] text-[#FFFFFF]">
+          <ShieldCheck class="w-4 h-4" stroke-width={2} aria-hidden="true" />
+        </span>
+        <span class="font-mono-tabular text-xs font-bold text-[#111113] uppercase">
+          Inbound QC · WMS FEFO · Double Scan
+        </span>
+      </div>
+
+      <div class="display-banner-word text-[36px] sm:text-[62px] md:text-[82px] lg:text-[104px] select-none mb-2" aria-hidden="true">
+        OPERATIONS
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <h1 class="text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#C83E2B] leading-[1.15]">
+            Layanan Gudang Online &amp; Sistem WMS Terintegrasi.
+          </h1>
+          <p class="text-base text-[#52525B] leading-[1.6] max-w-[50ch]">
+            Kelola siklus logistik dari inbound QC, penyimpanan FEFO, double-scan packing, hingga retur otomatis dengan <strong>akurasi 99.9%</strong>.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#konsultasi"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#C83E2B] px-6 py-3.5 text-base font-bold text-[#FFFFFF] hover:bg-[#B03221] transition-colors"
+            >
+              Konsultasi Integrasi WMS
+              <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href="/harga/#simulasi"
+              class="inline-flex items-center min-h-[44px] px-2 text-base font-bold text-[#111113] hover:text-[#C83E2B] underline underline-offset-4"
+            >
+              Simulasi Tarif All-In →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <figure class="overflow-hidden rounded-2xl border border-[#E6E6EA] bg-[#FFFFFF]">
+            <img
+              src={BRAND_ASSETS.isometric.wmsOrderSync.src}
+              alt={BRAND_ASSETS.isometric.wmsOrderSync.alt}
+              width={BRAND_ASSETS.isometric.wmsOrderSync.width}
+              height={BRAND_ASSETS.isometric.wmsOrderSync.height}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-[210px] sm:h-[270px] lg:h-[310px] object-cover block"
+            />
+            <figcaption class="px-5 py-2.5 border-t border-[#E6E6EA] bg-[#FFFFFF] flex items-center justify-between text-xs font-mono-tabular text-[#52525B]">
+              <span class="font-bold text-[#C83E2B]">WMS MULTI-CHANNEL ENGINE</span>
+              <span class="font-bold text-[#065F46]">FREE SETUP &amp; INTEGRASI</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Stage Operational Pipeline + SVG Schematic -->
+  <WmsWorkflow />
+
+  <!-- Multi-Channel Marketplace API Integration Matrix -->
+  <section class="py-16 lg:py-20 bg-[#F6F6F7] border-b border-[#E6E6EA]">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#C83E2B] mb-2">
+          / KONEKTIVITAS MULTI-CHANNEL TANPA HAMBATAN
+        </div>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111113] mb-3">
+          Sinkronisasi Stok &amp; Tarikan Order Otomatis Lintas Marketplace
+        </h2>
+        <p class="text-base text-[#52525B] leading-relaxed">
+          Sistem WMS Winning House mengunci stok secara otomatis begitu pesanan terjadi di salah satu kanal penjualan, mencegah risiko <strong>overselling (batal kirim)</strong> saat kampanye tanggal kembar maupun live shopping.
+        </p>
+      </div>
+
+      <div class="mb-14">
+        <table class="w-full text-left border-collapse border-t border-b border-[#E6E6EA] bg-[#FFFFFF]">
+          <thead>
+            <tr class="border-b border-[#E6E6EA] bg-[#F6F6F7]">
+              <th class="py-3.5 px-3 sm:px-4 text-xs font-bold text-[#111113] uppercase tracking-wider">Platform Penjualan</th>
+              <th class="hidden sm:table-cell py-3.5 px-4 font-mono-tabular text-xs font-bold text-[#C83E2B] uppercase tracking-wider">Protokol Integrasi</th>
+              <th class="py-3.5 px-3 sm:px-4 font-mono-tabular text-xs font-bold text-[#065F46] uppercase tracking-wider">Kecepatan Sync</th>
+              <th class="hidden md:table-cell py-3.5 px-4 text-xs font-bold text-[#52525B] uppercase tracking-wider">Kapabilitas Otomatisasi WMS</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E6E6EA]">
+            {channelSpecs.map((item) => (
+              <tr class="bg-[#FFFFFF]">
+                <td class="py-4 px-3 sm:px-4 text-base font-bold text-[#111113]">{item.channel}</td>
+                <td class="hidden sm:table-cell py-4 px-4 font-mono-tabular text-xs font-bold text-[#C83E2B]">{item.syncType}</td>
+                <td class="py-4 px-3 sm:px-4 font-mono-tabular text-base font-bold text-[#065F46]">{item.latency}</td>
+                <td class="hidden md:table-cell py-4 px-4 text-base text-[#52525B]">{item.capability}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4-Layer Packaging Engineering -->
+      <div class="space-y-4">
+        <div>
+          <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#C83E2B]">
+            / REKAYASA PENGEMASAN &amp; PRE-DISPATCH QC
+          </div>
+          <h3 class="text-2xl font-bold text-[#111113]">
+            4 Lapisan Material Pelindung Gratis + Dukungan Custom Packaging Brand
+          </h3>
+        </div>
+        <PackagingLayersSvg />
+      </div>
+    </div>
+  </section>
+
+  <!-- Sensitive Product Storage SOP Matrix -->
+  <section class="py-16 lg:py-20 bg-[#FFFFFF] border-b border-[#E6E6EA]">
+    <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#C83E2B] mb-2">
+          / PENANGANAN KHUSUS PRODUK SENSITIF &amp; BPOM
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111113] mb-3">
+          Protokol Penyimpanan Suhu Terpantau &amp; Rotasi FEFO Ketat
+        </h2>
+        <p class="text-base text-[#52525B]">
+          Setiap kategori produk memiliki standar penyimpanan, pemeriksaan segel, dan proteksi pengemasan yang dikalibrasi khusus di gudang kami.
+        </p>
+      </div>
+
+      <table class="w-full text-left border-collapse border-t border-b border-[#E6E6EA] bg-[#FFFFFF]">
+        <thead>
+          <tr class="border-b border-[#E6E6EA] bg-[#F6F6F7]">
+            <th class="py-3.5 px-3 sm:px-4 text-xs font-bold text-[#111113] uppercase tracking-wider">Kategori Produk</th>
+            <th class="py-3.5 px-3 sm:px-4 text-xs font-bold text-[#C83E2B] uppercase tracking-wider">Standar Lingkungan Rak</th>
+            <th class="hidden md:table-cell py-3.5 px-4 text-xs font-bold text-[#52525B] uppercase tracking-wider">Protokol QC &amp; FEFO</th>
+            <th class="hidden lg:table-cell py-3.5 px-4 text-xs font-bold text-[#065F46] uppercase tracking-wider">Standar Proteksi Outbound</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E6E6EA]">
+          {CATEGORY_CLUSTERS.map((c) => (
+            <tr class="bg-[#FFFFFF]">
+              <td class="py-4 px-3 sm:px-4 text-base font-bold text-[#111113] align-top">{c.label}</td>
+              <td class="py-4 px-3 sm:px-4 text-base text-[#52525B] align-top">{c.temperatureSpec}</td>
+              <td class="hidden md:table-cell py-4 px-4 text-base text-[#111113] align-top">{c.qcProtocol}</td>
+              <td class="hidden lg:table-cell py-4 px-4 text-base font-bold text-[#065F46] align-top">{c.packagingSpec}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <ConsultationCta />
+</BaseLayout>

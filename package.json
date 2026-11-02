@@ -1,0 +1,32 @@
+{
+  "name": "winninghouse-id",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PT Winning House Fulfillment Indonesia (winninghouse.id) — Static Astro + Tailwind + TypeScript + GSAP Frontend",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "check:all": "npm run build && npm run seo:audit",
+    "deploy:check": "npm run check:all && wrangler deploy --dry-run",
+    "deploy": "npm run check:all && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "@lucide/astro": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^7.2.0",
+    "gsap": "^3.13.0",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "overrides": {
+    "rolldown": "1.2.15"
+  }
+}

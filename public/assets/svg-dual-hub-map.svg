@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" role="img" aria-labelledby="dual-hub-title dual-hub-desc">
+  <title id="dual-hub-title">Arsitektur Jaringan Dual Hub Strategis Winning House: Jakarta Timur dan Surabaya Sidoarjo</title>
+  <desc id="dual-hub-desc">Skema cakupan distribusi Indonesia Barat dari Hub Cakung Jakarta Timur dan Indonesia Timur dari Hub By Pass Juanda Sidoarjo Surabaya.</desc>
+  <style>
+    .bg { fill: #0B111E; }
+    .panel { fill: #151F32; stroke: #263552; stroke-width: 1.5; }
+    .route { stroke: #3B82F6; stroke-width: 2; stroke-dasharray: 6 6; fill: none; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; fill: #60A5FA; letter-spacing: 0.06em; }
+    .title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; fill: #F8FAFC; }
+    .addr { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 500; fill: #94A3B8; }
+    .zone { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; fill: #34D399; }
+  </style>
+  <rect width="880" height="280" rx="8" class="bg" />
+
+  <!-- Hub 01 Jakarta -->
+  <g transform="translate(28, 28)">
+    <rect width="380" height="224" rx="8" class="panel" />
+    <circle cx="28" cy="32" r="6" fill="#3B82F6" />
+    <text x="44" y="36" class="tag">HUB 01 · KORIDOR BARAT (DKI JAKARTA)</text>
+    <text x="22" y="68" class="title">Central Cakung Business Park</text>
+    <text x="22" y="90" class="addr">Blok L No 16 &amp; Blok G2 No 56, Cakung, Jakarta Timur 13910</text>
+    <text x="22" y="122" class="addr">• 2 Unit Fasilitas Aktif &amp; Akses Kontainer 20ft / 40ft</text>
+    <text x="22" y="142" class="addr">• Dekat GT Cakung Barat &amp; Tol Cibitung–Cilincing</text>
+    <text x="22" y="162" class="addr">• Berdampingan langsung dengan Hub Sortir Utama Kurir</text>
+    <text x="22" y="198" class="zone">CAKUPAN: JABODETABEK · JABAR · BANTEN · SUMATERA · KALIMANTAN</text>
+  </g>
+
+  <!-- Sync Bridge -->
+  <path d="M 408 140 L 472 140" class="route" />
+  <rect x="414" y="124" width="52" height="32" rx="4" fill="#1E293B" stroke="#3B82F6" stroke-width="1" />
+  <text x="424" y="144" class="tag">WMS</text>
+
+  <!-- Hub 02 Surabaya -->
+  <g transform="translate(472, 28)">
+    <rect width="380" height="224" rx="8" class="panel" />
+    <circle cx="28" cy="32" r="6" fill="#34D399" />
+    <text x="44" y="36" class="tag">HUB 02 · KORIDOR TIMUR (JAWA TIMUR)</text>
+    <text x="22" y="68" class="title">Pergudangan Ramajaya By Pass Juanda</text>
+    <text x="22" y="90" class="addr">No 3, Jl. By Pass Juanda, Sedati, Sidoarjo, Jawa Timur 61253</text>
+    <text x="22" y="122" class="addr">• Akses cepat Bandara Juanda &amp; Pelabuhan Tanjung Perak</text>
+    <text x="22" y="142" class="addr">• Terhubung langsung ke jalur Tol Surabaya–Gempol</text>
+    <text x="22" y="162" class="addr">• Pangkas ongkir &amp; waktu tempuh Indonesia Tengah/Timur</text>
+    <text x="22" y="198" class="zone">CAKUPAN: JATIM · JATENG · BALI · NTB/NTT · SULAWESI · PAPUA</text>
+  </g>
+</svg>

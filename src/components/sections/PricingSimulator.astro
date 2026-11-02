@@ -1,0 +1,263 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { COST_COMPARISON_MATRIX, FREE_PACKAGING_MATERIALS } from '../../data/winninghouse';
+import { BRAND_ASSETS } from '../../data/assets';
+import PackagingLayersSvg from '../schematics/PackagingLayersSvg.astro';
+
+interface Props {
+  showFullMatrix?: boolean;
+}
+
+const { showFullMatrix = false } = Astro.props;
+---
+
+<section id="harga" class="py-16 lg:py-24 bg-[#F6F6F7]" data-reveal>
+  <div id="simulasi" class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <!-- Minimalist DockSync Header Row -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl space-y-3">
+        <span class="inline-flex items-center rounded-full bg-[#FFFFFF] px-4 py-1.5 text-xs font-semibold text-[#111113] shadow-[0_1px_6px_rgba(17,17,19,0.04)]">
+          Skema All-In Mulai Rp 3.000/Pack
+        </span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111113] leading-[1.15]">
+          Hanya Bayar Saat Barang Terjual. Tanpa Sewa Gudang Bulanan.
+        </h2>
+      </div>
+      {!showFullMatrix && (
+        <a
+          href="/harga/"
+          class="btn-docksync-secondary self-start lg:self-auto"
+        >
+          Tabel Perbandingan Biaya Lengkap
+          <ArrowRight class="w-4 h-4 text-[#C83E2B]" />
+        </a>
+      )}
+    </div>
+
+    <!-- Interactive Cost Simulator + Right Panel -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Left: Clean White Rounded-2xl Interactive Simulator (5 cols) -->
+      <div class="lg:col-span-5 rounded-2xl bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between">
+        <div class="space-y-5">
+          <h3 class="text-xl font-bold text-[#111113]">
+            Kalkulator Penghematan Bulanan
+          </h3>
+
+          <div>
+            <div class="flex justify-between text-base font-bold text-[#111113] mb-2">
+              <label for="sim-orders">Volume Order / Bulan</label>
+              <span id="sim-orders-label" class="font-mono-tabular text-[#C83E2B]">3.000 Paket / bln</span>
+            </div>
+            <input
+              id="sim-orders"
+              type="range"
+              min="500"
+              max="30000"
+              step="500"
+              value="3000"
+              class="w-full accent-[#C83E2B] cursor-pointer text-base"
+            />
+            <div class="flex justify-between text-xs text-[#52525B] mt-1">
+              <span>500 pkt</span>
+              <span>15.000 pkt</span>
+              <span>30.000 pkt</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="sim-cbm" class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">
+                Volume Stok
+              </label>
+              <select
+                id="sim-cbm"
+                class="select-docksync"
+              >
+                <option value="10">10 CBM (UMKM)</option>
+                <option value="25" selected>25 CBM (Growing)</option>
+                <option value="60">60 CBM (National)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sim-cat" class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">
+                Kategori SKU
+              </label>
+              <select
+                id="sim-cat"
+                class="select-docksync"
+              >
+                <option value="3000" selected>Skincare (Rp 3.000)</option>
+                <option value="3200">Nutrisi FEFO (Rp 3.200)</option>
+                <option value="3500">Botol Kaca (Rp 3.500)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Minimalist Output Ledger -->
+        <dl class="divide-y divide-[#E6E6EA] border-t border-[#E6E6EA] mt-6 pt-2 text-base">
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt class="text-[#52525B]">Sewa &amp; Inbound 3PL Lain</dt>
+            <dd id="sim-other-fixed" class="font-mono-tabular text-[#B42318]">Rp 5.182.500</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt class="text-[#52525B]">Total Fulfillment Lain</dt>
+            <dd id="sim-other-total" class="font-mono-tabular font-bold text-[#B42318]">Rp 18.682.500</dd>
+          </div>
+          <div class="py-2.5 flex justify-between gap-4">
+            <dt class="font-bold text-[#111113]">All-In Winning House</dt>
+            <dd id="sim-wh-total" class="font-mono-tabular text-lg font-extrabold text-[#C83E2B]">Rp 9.000.000</dd>
+          </div>
+          <div class="pt-3 flex justify-between gap-4">
+            <dt class="font-bold text-[#065F46]">Hemat Bersih / Bulan</dt>
+            <dd id="sim-savings" class="font-mono-tabular text-lg font-extrabold text-[#065F46]">Rp 9.682.500 (52%)</dd>
+          </div>
+        </dl>
+      </div>
+
+      {showFullMatrix ? (
+        <div class="lg:col-span-7 rounded-2xl bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-[#111113] mb-4">
+              Perbandingan Struktur Biaya Logistik
+            </h3>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[#E6E6EA]">
+                  <th class="py-3 pr-3 text-xs font-bold text-[#52525B] uppercase tracking-wider">Komponen Biaya</th>
+                  <th class="hidden sm:table-cell py-3 px-3 text-xs font-bold text-[#B42318] uppercase tracking-wider">Fulfillment Lain</th>
+                  <th class="py-3 pl-3 text-xs font-bold text-[#065F46] uppercase tracking-wider text-right">Winning House</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E6E6EA]">
+                {COST_COMPARISON_MATRIX.map((item) => (
+                  <tr>
+                    <td class="py-3.5 pr-3 align-top">
+                      <div class="text-base font-bold text-[#111113]">{item.component}</div>
+                      <div class="text-xs text-[#52525B] mt-0.5">{item.inHouseEstimate}</div>
+                    </td>
+                    <td class="hidden sm:table-cell py-3.5 px-3 text-sm text-[#52525B] align-top">
+                      {item.otherEstimate}
+                    </td>
+                    <td class="py-3.5 pl-3 text-right align-top">
+                      <div class="font-mono-tabular text-base font-bold text-[#065F46]">{item.winningRate}</div>
+                      <div class="text-xs text-[#52525B]">{item.winningStatus}</div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : (
+        <div class="lg:col-span-7 rounded-2xl bg-[#FFFFFF] p-6 sm:p-7 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E6E6EA]">
+            <h3 class="text-xl font-bold text-[#111113]">
+              Sudah Termasuk 4 Lapisan Kemasan Gratis
+            </h3>
+            <span class="text-xs font-bold text-[#065F46] uppercase tracking-wider">
+              Rp 0 Sewa Gudang · Rp 0 Inbound
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-4">
+            <figure class="md:col-span-5">
+              <img
+                src={BRAND_ASSETS.isometric.packagingProtection.src}
+                alt={BRAND_ASSETS.isometric.packagingProtection.alt}
+                width={BRAND_ASSETS.isometric.packagingProtection.width}
+                height={BRAND_ASSETS.isometric.packagingProtection.height}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-[190px] sm:h-[220px] object-contain block mix-blend-multiply select-none"
+              />
+            </figure>
+
+            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+              {FREE_PACKAGING_MATERIALS.map((item) => (
+                <div class="pb-3 border-b border-[#E6E6EA]">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-base font-bold text-[#111113]">{item.name}</span>
+                    <span class="text-xs font-bold text-[#065F46] shrink-0">GRATIS</span>
+                  </div>
+                  <p class="text-base text-[#52525B] mt-1 leading-snug">
+                    {item.spec}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#E6E6EA] flex flex-wrap items-center justify-between gap-2 text-xs text-[#52525B]">
+            <span>Mendukung Custom Box &amp; Thank You Card identitas brand</span>
+            <a href="/harga/" class="font-bold text-[#C83E2B] hover:underline">
+              Lihat Rincian 5 Komponen Biaya →
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+
+    {showFullMatrix && (
+      <div class="mt-14 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <h3 class="text-xl sm:text-2xl font-bold text-[#111113]">
+            4 Lapisan Material Kemasan Gratis di Setiap Paket
+          </h3>
+          <span class="text-sm text-[#52525B]">
+            Mendukung opsi Custom Box &amp; Thank You Card sesuai identitas brand
+          </span>
+        </div>
+        <PackagingLayersSvg />
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  const ordersInput = document.getElementById('sim-orders') as HTMLInputElement | null;
+  const cbmSelect = document.getElementById('sim-cbm') as HTMLSelectElement | null;
+  const catSelect = document.getElementById('sim-cat') as HTMLSelectElement | null;
+  const ordersLabel = document.getElementById('sim-orders-label');
+  const otherFixedEl = document.getElementById('sim-other-fixed');
+  const otherTotalEl = document.getElementById('sim-other-total');
+  const whTotalEl = document.getElementById('sim-wh-total');
+  const savingsEl = document.getElementById('sim-savings');
+
+  const fmtIDR = new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+  });
+
+  function updateSimulator() {
+    if (!ordersInput || !cbmSelect || !catSelect) return;
+    const orders = Number(ordersInput.value) || 3000;
+    const cbm = Number(cbmSelect.value) || 25;
+    const rate = Number(catSelect.value) || 3000;
+
+    const inboundUnits = Math.round(orders * 1.15);
+    const otherInbound = inboundUnits * 700;
+    const otherStorage = cbm * 40000;
+    const otherOpname = 2500000;
+    const otherRto = Math.round(orders * 0.03) * 2000;
+    const otherFixed = otherInbound + otherStorage + otherOpname + otherRto;
+    const otherPickPack = orders * (rate + 1500);
+    const otherTotal = otherFixed + otherPickPack;
+
+    const whTotal = orders * rate;
+    const savings = Math.max(0, otherTotal - whTotal);
+    const pct = otherTotal > 0 ? Math.round((savings / otherTotal) * 100) : 50;
+
+    if (ordersLabel) ordersLabel.textContent = `${orders.toLocaleString('id-ID')} Paket / bln`;
+    if (otherFixedEl) otherFixedEl.textContent = fmtIDR.format(otherFixed);
+    if (otherTotalEl) otherTotalEl.textContent = fmtIDR.format(otherTotal);
+    if (whTotalEl) whTotalEl.textContent = fmtIDR.format(whTotal);
+    if (savingsEl) savingsEl.textContent = `${fmtIDR.format(savings)} (${pct}%)`;
+  }
+
+  ordersInput?.addEventListener('input', updateSimulator);
+  cbmSelect?.addEventListener('change', updateSimulator);
+  catSelect?.addEventListener('change', updateSimulator);
+  updateSimulator();
+</script>

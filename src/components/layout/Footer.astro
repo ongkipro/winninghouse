@@ -1,0 +1,125 @@
+---
+import { COMPANY_PROFILE, WAREHOUSE_HUBS } from '../../data/winninghouse';
+import { BRAND_ASSETS } from '../../data/assets';
+---
+
+<footer class="bg-[#121316] text-[#F8FAFC] py-16">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#27272A]">
+      <!-- Col 1: Legal Identity & Tagline (4 cols) -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <svg width="36" height="36" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+            <rect width="38" height="38" rx="9" fill="#ED553E" />
+            <path d="M10 26V14.5C10 13.1193 11.1193 12 12.5 12H20.5L15 26H10Z" fill="#FFFFFF" />
+            <path d="M28 12V23.5C28 24.8807 26.8807 26 25.5 26H17.5L23 12H28Z" fill="#FFFFFF" fill-opacity="0.88" />
+          </svg>
+          <div>
+            <div class="font-extrabold text-lg text-[#FFFFFF]">
+              {BRAND_ASSETS.wordmarkText}
+            </div>
+            <div class="text-xs text-[#A1A1AA]">
+              {COMPANY_PROFILE.legalEntity}
+            </div>
+          </div>
+        </div>
+
+        <p class="text-base text-[#D4D4D8] leading-relaxed">
+          {COMPANY_PROFILE.closingStatement} Solusi fulfillment e-commerce end-to-end dengan skema All-In Per Pack tanpa biaya sewa gudang bulanan.
+        </p>
+
+        <!-- Plain contact text per Owner Invariant (Zero extra tel:/mailto:/wa.me links in footer) -->
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 text-sm border-t border-[#27272A]">
+          <div>
+            <dt class="text-xs text-[#A1A1AA]">Telepon Kantor</dt>
+            <dd class="font-mono-tabular font-semibold text-[#FFFFFF] mt-0.5">
+              {COMPANY_PROFILE.contact.officePhoneDisplay}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs text-[#A1A1AA]">Hotline WhatsApp</dt>
+            <dd class="font-mono-tabular font-semibold text-[#FFFFFF] mt-0.5">
+              {COMPANY_PROFILE.contact.whatsappDisplay}
+            </dd>
+          </div>
+          <div class="sm:col-span-2">
+            <dt class="text-xs text-[#A1A1AA]">Email Resmi</dt>
+            <dd class="font-semibold text-[#FFFFFF] mt-0.5">
+              {COMPANY_PROFILE.contact.email}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Col 2: Dual Hub Locations (5 cols) -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="text-xs uppercase tracking-wider font-bold text-[#FF7A66]">
+          Jaringan Fasilitas Gudang (Dual-Hub)
+        </div>
+        <div class="divide-y divide-[#27272A] border-t border-b border-[#27272A]">
+          {
+            WAREHOUSE_HUBS.map((hub) => (
+              <div class="py-3.5">
+                <a
+                  href={hub.slug}
+                  class="inline-flex items-center min-h-[44px] font-bold text-base text-[#FFFFFF] hover:text-[#FF7A66] underline underline-offset-4"
+                >
+                  {hub.name}
+                </a>
+                <p class="text-base text-[#D4D4D8] leading-relaxed">{hub.fullAddress}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Col 3: Complete Multi-Page Sitemap (3 cols) -->
+      <div class="lg:col-span-3 space-y-3">
+        <div class="text-xs uppercase tracking-wider font-bold text-[#FF7A66]">
+          Navigasi Halaman
+        </div>
+        <ul class="flex flex-col divide-y divide-[#27272A] border-t border-b border-[#27272A] text-base">
+          <li>
+            <a href="/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Beranda Utama
+            </a>
+          </li>
+          <li>
+            <a href="/layanan/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Layanan &amp; Sistem WMS
+            </a>
+          </li>
+          <li>
+            <a href="/harga/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Skema Harga All-In
+            </a>
+          </li>
+          <li>
+            <a href="/gudang/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Jaringan Gudang Dual-Hub
+            </a>
+          </li>
+          <li>
+            <a href="/klien/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Portofolio 9 Brand Klien
+            </a>
+          </li>
+          <li>
+            <a href="/tentang/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Profil, Visi Misi &amp; FAQ
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#A1A1AA]">
+      <div>
+        © {new Date().getFullYear()} {COMPANY_PROFILE.legalEntity}. Hak cipta dilindungi undang-undang.
+      </div>
+      <div class="text-xs text-[#D4D4D8]">
+        All-In Mulai Rp 3.000/Pack · Gratis Inbound, Sewa CBM, Opname &amp; Retur
+      </div>
+    </div>
+  </div>
+</footer>
