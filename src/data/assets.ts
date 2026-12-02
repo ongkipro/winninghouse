@@ -184,9 +184,9 @@ export const BRAND_ASSETS = {
       src: '/assets/category-nutrition-fefo.webp',
       width: 1200,
       height: 900,
-      alt: 'Rak penyimpanan gudang higienis bersistem FEFO untuk produk susu bubuk dan suplemen di Winning House.',
-      isDummyPlaceholder: true,
-      replacementHint: 'Dapat diganti dengan foto rak penyimpanan FEFO produk Etawanesia, Fimory, atau Flyon (rasio 4:3, WebP).',
+      alt: 'Tim fulfillment Winning House memindai barcode batch FEFO produk susu bubuk dan suplemen di rak gudang higienis.',
+      isDummyPlaceholder: false,
+      replacementHint: 'Foto operasional rak penyimpanan FEFO produk susu & nutrisi klien Winning House (1200x900, WebP).',
     },
     herbalProtection: {
       src: '/assets/category-herbal-protection.webp',
@@ -195,6 +195,14 @@ export const BRAND_ASSETS = {
       alt: 'Tim fulfillment Winning House membungkus botol madu herbal dengan bubble wrap tebal dan segel lakban anti-pecah.',
       isDummyPlaceholder: false,
       replacementHint: 'Foto operasional pengemasan madu herbal & aromaterapi BPOM di Winning House (1200x900, WebP).',
+    },
+    fashionApparel: {
+      src: '/assets/category-fashion-apparel.webp',
+      width: 1200,
+      height: 900,
+      alt: 'Tim fulfillment Winning House melipat dan mengemas produk fashion wanita serta tekstil satin dengan verifikasi SKU.',
+      isDummyPlaceholder: false,
+      replacementHint: 'Foto operasional pengemasan produk fashion & apparel klien Winning House (1200x900, WebP).',
     },
   },
 } as const satisfies Record<string, unknown>;

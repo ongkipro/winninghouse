@@ -93,7 +93,7 @@ export interface ClientBrand {
   monogram: string;
   mainProduct: string;
   industryCategory: string;
-  clusterId: 'skincare' | 'nutrition' | 'herbal';
+  clusterId: 'skincare' | 'nutrition' | 'herbal' | 'fashion';
   handlingFocus: string;
   skuProfile: string;
   packagingProtocol: string;
@@ -101,7 +101,7 @@ export interface ClientBrand {
 }
 
 export interface CategoryCluster {
-  id: 'skincare' | 'nutrition' | 'herbal';
+  id: 'skincare' | 'nutrition' | 'herbal' | 'fashion';
   label: string;
   shortLabel: string;
   headline: string;
@@ -556,7 +556,8 @@ export const WAREHOUSE_HUBS: WarehouseHub[] = [
     slug: '/gudang/jakarta-timur/',
     fullAddress: 'Central Cakung Business Park, Blok L No 16 & Blok G2 No 56, Cakung, Jakarta Timur, DKI Jakarta 13910',
     postalCode: '13910',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Central+Cakung+Business+Park+Jakarta+Timur',
+    googleMapsUrl:
+      'https://www.google.com/search?sca_esv=4840bec288ff1e54&sxsrf=AKL5yDhz9FrtuxBicD_zLWTHWyUD8xsxyw:1796237832735&q=winning+house+jakarta&source=lnms&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_koHVe5RLSnJlTH2QYaq_YVfV7IrCC-uMahHi-o76ZNK2KX0nQxu9aV3pvclTi3XOfbyDvA67U-XW8tZvOukDXYlUkzKnGYrMmeWRpHpyqkoy5Rc0jXkQkBqaByVJdhyigw4I5pchRq7u8NvEbtOhN6dJ82hSAVkG4gTr6XKR0Ua68hOUf0AL-9fnjK7pFFQd61bBRxw&sa=X&ved=2ahUKEwj11M6vs7WYAxXWzzgGHX31LxUQ0pQJegQIDhAB&biw=1470&bih=746&dpr=1.25#sv=CCYSxwEKEgoDdGJzEgtscmY6ITNzSUFFPQoaCgFxEhV3aW5uaW5nIGhvdXNlIGpha2FydGEKBwoDdWRtEgAQARoQcHYtL2cvMTF6Njc4OWxfNSouCg0vZy8xMXo2Nzg5bF81IhMKDXdpbm5pbmcgaG91c2UQAhgDiQFScpnsImsGDjJIChV3aW5uaW5nIGhvdXNlIGpha2FydGFI5ZeT9Ji-gIAIWiUQABABGAAYARgCIhV3aW5uaW5nIGhvdXNlIGpha2FydGEyAmlkGAog9Nzo6AI',
     coverageAreas: ['Jabodetabek', 'Jawa Barat', 'Banten', 'Sumatera', 'Kalimantan', 'Jalur Nasional'],
     highlights: [
       'Berada di kawasan pergudangan terpadu Central Cakung Business Park yang berdampingan langsung dengan Hub Sortir Utama ekspedisi nasional.',
@@ -585,7 +586,8 @@ export const WAREHOUSE_HUBS: WarehouseHub[] = [
     slug: '/gudang/surabaya-sidoarjo/',
     fullAddress: 'Pergudangan Ramajaya No 3, Jl. By Pass Juanda, Sedati, Sidoarjo, Jawa Timur 61253',
     postalCode: '61253',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pergudangan+Ramajaya+By+Pass+Juanda+Sidoarjo',
+    googleMapsUrl:
+      'https://www.google.com/maps/place/Winning+House+Surabaya/@-7.3737003,112.7600395,17z/data=!3m1!4b1!4m6!3m5!1s0x2dd7e50025fa3717:0x3f4a4ba6021aabd!8m2!3d-7.3737003!4d112.7600395!16s%2Fg%2F11yvhbtb2d?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
     coverageAreas: ['Jawa Timur', 'Jawa Tengah', 'Bali', 'NTB & NTT', 'Sulawesi', 'Maluku & Papua'],
     highlights: [
       'Terletak tepat di jalur utama Jl. By Pass Juanda dengan konektivitas langsung ke kargo udara Bandara Juanda dan Pelabuhan Tanjung Perak.',
@@ -728,6 +730,30 @@ export const CLIENT_BRANDS: ClientBrand[] = [
     packagingProtocol: 'Penyimpanan di zona rak kering bebas lembab dengan pencatatan batch kedaluwarsa FEFO saat Inbound, serta bubble wrap pelindung agar box tetap rapi.',
     slaOutcome: 'Rotasi Stok FEFO Presisi · Pengiriman Aman',
   },
+  {
+    no: 11,
+    name: 'Malamaya',
+    monogram: 'MLM',
+    mainProduct: 'Perlengkapan Tidur Satin Silk, Scrunchie & Linen Spray',
+    industryCategory: 'Fashion Tekstil & Lifestyle',
+    clusterId: 'fashion',
+    handlingFocus: 'Anti-Kusut, Bebas Debu & QC Varian Warna',
+    skuProfile: 'Sarung Bantal Satin Silk, Scrunchie & Paket Hadiah',
+    packagingProtocol: 'Penyimpanan bin tertutup bebas debu dan lembab, pelipatan rapi berpelapis tissue paper, serta verifikasi barcode varian warna sebelum masuk polymailer.',
+    slaOutcome: 'Tekstil Halus Bebas Kusut · Akurasi Varian 100%',
+  },
+  {
+    no: 12,
+    name: 'SMUS Label',
+    monogram: 'SMS',
+    mainProduct: 'Koleksi Pakaian Wanita Minimalis (Blouse, Shirt & Dress)',
+    industryCategory: "Women's Fashion & Apparel",
+    clusterId: 'fashion',
+    handlingFocus: 'Akurasi Size/Warna Multi-SKU & Kemasan Rapi',
+    skuProfile: 'Apparel Wanita Smart-Casual Multi-Size (S–XL) & Warna',
+    packagingProtocol: 'Pemindaian double barcode untuk memastikan akurasi ukuran dan warna per SKU, pelipatan presisi dengan garment pouch agar pakaian tiba siap pakai.',
+    slaOutcome: '0 Salah Kirim Size/Warna · Kemasan Rapi Butik',
+  },
 ];
 
 export const CATEGORY_CLUSTERS: CategoryCluster[] = [
@@ -781,6 +807,23 @@ export const CATEGORY_CLUSTERS: CategoryCluster[] = [
       'Penanganan paket retur (RTO) terstruktur: cek fisik segel sebelum dikembalikan ke stok aktif (restock).',
     ],
     image: BRAND_ASSETS.categories.herbalProtection,
+  },
+  {
+    id: 'fashion',
+    label: 'Fashion, Apparel & Tekstil Lifestyle',
+    shortLabel: 'Fashion & Apparel',
+    headline: 'Penanganan Multi-Varian Size/Warna Presisi & Kemasan Rapi Standar Butik',
+    sopSummary:
+      'Produk pakaian wanita, tekstil satin silk, dan aksesori fashion disimpan di zona rak kering bebas debu dengan verifikasi double barcode per ukuran dan warna agar tidak terjadi salah kirim varian.',
+    temperatureSpec: 'Zona Rak Kering, Bersih & Bebas Debu Terstandarisasi',
+    qcProtocol: 'Verifikasi Hangtag, Barcode Size/Warna & Kondisi Jahitan/Segel',
+    packagingSpec: 'Pelipatan Rapi + Garment Pouch / Tissue Paper + Polymailer Kedap Air',
+    technicalSpecs: [
+      'Pemindaian double barcode per SKU untuk menjamin akurasi ukuran (S–XL) dan varian warna.',
+      'Penyimpanan di bin/rak tertutup bebas debu dan kelembaban untuk menjaga kualitas kain & satin.',
+      'Pelipatan rapi standar butik, mendukung hangtag, garment pouch, serta custom box brand.',
+    ],
+    image: BRAND_ASSETS.categories.fashionApparel,
   },
 ];
 
@@ -856,6 +899,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'Pemantauan & Support 24/7',
     question: 'Bagaimana cara memantau stok dan status pesanan harian?',
     answer:
-      'Anda akan mendapatkan akses pemantauan stok dan pelacakan status pengiriman secara real-time, ditambah pendampingan langsung dari tim Customer Support 24/7 kami.',
+      'Anda akan mendapatkan akses Warehouse Management System (WMS) secara real-time, ditambah pendampingan langsung dari tim Customer Support 24/7 kami.',
   },
 ];

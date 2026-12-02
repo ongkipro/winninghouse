@@ -53,9 +53,9 @@ export const PAGE_SEO: Record<string, PageSeoMeta> = {
     canonicalPath: '/gudang/surabaya-sidoarjo/',
   },
   klien: {
-    title: 'Portofolio Brand Skincare, Nutrisi & Herbal - Winning House', // 59 chars
+    title: 'Portofolio Brand Skincare, Nutrisi & Fashion - Winning House', // 60 chars
     description:
-      'Studi kasus 10 brand nasional kategori skincare BPOM, susu nutrisi FEFO, dan madu herbal yang dikelola presisi oleh tim Winning House.', // 136 chars
+      'Studi kasus 12 brand nasional kategori skincare BPOM, susu nutrisi FEFO, madu herbal, serta fashion yang dikelola presisi di Winning House.', // 140 chars
     canonicalPath: '/klien/',
   },
   tentang: {

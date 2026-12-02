@@ -14,10 +14,10 @@ const defaultWaText = 'Halo Tim Winning House, saya ingin berkonsultasi mengenai
           Diskusi Operasional &amp; Estimasi
         </span>
         <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111113] leading-[1.15]">
-          Konsultasikan Skema Gudang Brand Anda
+          Konsultasikan Skema Kebutuhan Anda
         </h2>
         <p class="text-base text-[#52525B] leading-relaxed">
-          Tim <strong>{COMPANY_PROFILE.legalEntity}</strong> siap menghitung potensi penghematan logistik dan jadwal migrasi stok Anda.
+          Tim <strong>{COMPANY_PROFILE.legalEntity}</strong> siap menghitung potensi penghematan biaya operasional gudang dan jadwal migrasi stok Anda.
         </p>
 
         <dl class="divide-y divide-[#E6E6EA] border-t border-b border-[#E6E6EA] text-base pt-1">
@@ -62,7 +62,9 @@ const defaultWaText = 'Halo Tim Winning House, saya ingin berkonsultasi mengenai
               <option value="Skincare & Body Care">Skincare &amp; Body Care</option>
               <option value="Susu & Suplemen FEFO">Susu &amp; Suplemen FEFO</option>
               <option value="Herbal & Kesehatan BPOM">Herbal &amp; Kesehatan BPOM</option>
-              <option value="Fashion / FMCG Lainnya">Fashion / FMCG Lainnya</option>
+              <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
+              <option value="Home Appliance / Home Living">Home Appliance / Home Living</option>
+              <option value="Produk Lainnya">Produk Lainnya</option>
             </select>
           </div>
 
@@ -95,6 +97,18 @@ const defaultWaText = 'Halo Tim Winning House, saya ingin berkonsultasi mengenai
           </div>
         </div>
 
+        <div>
+          <label for="f-notes" class="block text-xs font-bold uppercase tracking-wider text-[#52525B] mb-1.5">
+            Catatan Produk / Kebutuhan Khusus <span class="font-normal normal-case text-[#71717A]">(Opsional)</span>
+          </label>
+          <textarea
+            id="f-notes"
+            rows={2}
+            placeholder="Tuliskan jenis produk jika tidak ada di pilihan kategori, dimensi barang, atau kebutuhan kemasan khusus..."
+            class="input-docksync min-h-[76px] py-2.5 resize-y"
+          ></textarea>
+        </div>
+
         <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <span class="text-xs text-[#52525B]">
             Bebas klausul kuota minimal · Respons cepat tim operasional
@@ -122,6 +136,7 @@ const defaultWaText = 'Halo Tim Winning House, saya ingin berkonsultasi mengenai
   const catInput = document.getElementById('f-category') as HTMLSelectElement | null;
   const volInput = document.getElementById('f-volume') as HTMLSelectElement | null;
   const hubInput = document.getElementById('f-hub') as HTMLSelectElement | null;
+  const notesInput = document.getElementById('f-notes') as HTMLTextAreaElement | null;
   const waLink = document.getElementById('wa-cta-link') as HTMLAnchorElement | null;
 
   function syncWaUrl() {
@@ -130,12 +145,21 @@ const defaultWaText = 'Halo Tim Winning House, saya ingin berkonsultasi mengenai
     const cat = catInput?.value || 'Skincare & Body Care';
     const vol = volInput?.value || '2.000 - 10.000 paket / bulan';
     const hub = hubInput?.value || 'Dual Hub (Jakarta & Surabaya)';
+    const notes = notesInput?.value.trim();
 
-    const msg = `Halo Tim Winning House, saya ingin berkonsultasi mengenai layanan fulfillment All-In:\n- Brand: ${brand}\n- Kategori: ${cat}\n- Estimasi Order: ${vol}\n- Lokasi Gudang: ${hub}`;
-    waLink.href = `https://wa.me/6282311278861?text=${encodeURIComponent(msg)}`;
+    const lines = [
+      'Halo Tim Winning House, saya ingin berkonsultasi mengenai layanan fulfillment All-In:',
+      `- Brand: ${brand}`,
+      `- Kategori: ${cat}`,
+      `- Estimasi Order: ${vol}`,
+      `- Lokasi Gudang: ${hub}`,
+    ];
+    if (notes) lines.push(`- Catatan Produk: ${notes}`);
+
+    waLink.href = `https://wa.me/6282311278861?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
-  [brandInput, catInput, volInput, hubInput].forEach((el) => {
+  [brandInput, catInput, volInput, hubInput, notesInput].forEach((el) => {
     el?.addEventListener('input', syncWaUrl);
     el?.addEventListener('change', syncWaUrl);
   });
