@@ -23,7 +23,7 @@ const structuredDataJson = JSON.stringify(buildStructuredData(canonicalUrl));
 <html lang="id">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <meta name="author" content={COMPANY_PROFILE.legalEntity} />
@@ -74,50 +74,6 @@ const structuredDataJson = JSON.stringify(buildStructuredData(canonicalUrl));
     <Footer />
 
     <script>
-      import gsap from 'gsap';
-      import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-      gsap.registerPlugin(ScrollTrigger);
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          canAnimate: '(prefers-reduced-motion: no-preference)',
-          reduceMotion: '(prefers-reduced-motion: reduce)',
-        },
-        (context) => {
-          const { canAnimate } = context.conditions ?? {};
-          const revealItems = gsap.utils.toArray<HTMLElement>('[data-gsap-reveal]');
-          if (!revealItems.length) return;
-
-          if (!canAnimate) {
-            gsap.set(revealItems, { autoAlpha: 1, y: 0 });
-            return;
-          }
-
-          ScrollTrigger.batch(revealItems, {
-            start: 'top 88%',
-            once: true,
-            onEnter: (batch) => {
-              gsap.fromTo(
-                batch,
-                { autoAlpha: 0, y: 18 },
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  duration: 0.45,
-                  stagger: 0.06,
-                  ease: 'power2.out',
-                  overwrite: 'auto',
-                  clearProps: 'transform',
-                }
-              );
-            },
-          });
-        }
-      );
-
       // Precision DockSync Custom Select Dropdown Controller
       function initDockSyncDropdowns() {
         const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('select.select-docksync'));

@@ -131,7 +131,7 @@ export interface FaqItem {
 
 export const COMPANY_PROFILE = {
   brandName: 'Winning House',
-  legalEntity: 'PT Winning House Fulfillment Indonesia',
+  legalEntity: 'Winning House',
   industry: 'Layanan E-Commerce Fulfillment & Manajemen Logistik Terintegrasi (End-to-End)',
   primaryDomain: 'winninghouse.id',
   legacyDomain: 'www.winning-house.com',
@@ -172,9 +172,10 @@ export const COMPANY_PROFILE = {
     },
   ],
   contact: {
-    whatsappDisplay: '+62 857-7242-8880',
-    whatsappNumberClean: '6285772428880',
-    whatsappBaseUrl: 'https://wa.me/6285772428880',
+    whatsappDisplay: '+62 823-1127-8861',
+    whatsappE164: '6282311278861',
+    whatsappNumberClean: '6282311278861',
+    whatsappBaseUrl: 'https://wa.me/6282311278861',
     officePhoneDisplay: '021 - 38874009',
     officePhoneHref: 'tel:+622138874009',
     email: 'winninghouse.ubm@gmail.com',
@@ -688,7 +689,7 @@ export const CLIENT_BRANDS: ClientBrand[] = [
     clusterId: 'skincare',
     handlingFocus: 'Proteksi Ekstra Botol Oil Anti-Bocor',
     skuProfile: 'Botol Pipet / Pump Minyak Perawatan Rambut',
-    packagingProtocol: 'Penguncian tutup botol dan pembungkusan bubble wrap berlapis rapat guna mencegah rembesan oil selama guncangan pengiriman darat maupun udara.',
+    packagingProtocol: 'Penguncian tutup botol dan pembungkusan bubble wrap berlapis rapat untuk mencegah rembesan oil selama guncangan pengiriman darat maupun udara.',
     slaOutcome: '0 Komplain Botol Rembes / Bocor di Perjalanan',
   },
   {
@@ -714,6 +715,18 @@ export const CLIENT_BRANDS: ClientBrand[] = [
     skuProfile: 'Botol Madu Herbal Cairan Kental Rentan Benturan',
     packagingProtocol: 'Inspeksi segel tutup botol saat Inbound & Outbound, dilanjutkan proteksi bubble wrap tebal dan lakban penuh untuk menahan tekanan tumpukan kargo.',
     slaOutcome: 'Keamanan Botol Madu Terjaga Lintas Pulau',
+  },
+  {
+    no: 10,
+    name: 'Ostofit',
+    monogram: 'OST',
+    mainProduct: 'Ostofit Susu Herbal Kesehatan Tulang & Sendi (BPOM RI MD)',
+    industryCategory: 'Susu Herbal & Suplemen',
+    clusterId: 'nutrition',
+    handlingFocus: 'Rotasi Batch FEFO & Proteksi Box Karton',
+    skuProfile: 'Box Susu Serbuk Herbal Ekstrak Jahe, Temulawak & Kunyit',
+    packagingProtocol: 'Penyimpanan di zona rak kering bebas lembab dengan pencatatan batch kedaluwarsa FEFO saat Inbound, serta bubble wrap pelindung agar box tetap rapi.',
+    slaOutcome: 'Rotasi Stok FEFO Presisi · Pengiriman Aman',
   },
 ];
 
@@ -748,7 +761,7 @@ export const CATEGORY_CLUSTERS: CategoryCluster[] = [
     technicalSpecs: [
       'Pencatatan nomor batch dan tanggal kedaluwarsa (FEFO) sejak barang diterima saat Inbound QC.',
       'Verifikasi double barcode scanning untuk memastikan akurasi paket bundling mix multi-varian.',
-      'Area rak gudang bersih dan kering guna mencegah kerusakan kemasan karton maupun pouch aluminium.',
+      'Area rak gudang bersih dan kering untuk mencegah kerusakan kemasan karton maupun pouch aluminium.',
     ],
     image: BRAND_ASSETS.categories.nutritionFefo,
   },

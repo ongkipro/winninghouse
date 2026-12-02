@@ -1,6 +1,6 @@
 ---
 import { COMPANY_PROFILE, WAREHOUSE_HUBS } from '../../data/winninghouse';
-import { BRAND_ASSETS } from '../../data/assets';
+import BrandLogoMark from './BrandLogoMark.astro';
 ---
 
 <footer class="bg-[#121316] text-[#F8FAFC] py-16">
@@ -8,18 +8,14 @@ import { BRAND_ASSETS } from '../../data/assets';
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#27272A]">
       <!-- Col 1: Legal Identity & Tagline (4 cols) -->
       <div class="lg:col-span-4 space-y-4">
-        <div class="flex items-center gap-3">
-          <svg width="36" height="36" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-            <rect width="38" height="38" rx="9" fill="#ED553E" />
-            <path d="M10 26V14.5C10 13.1193 11.1193 12 12.5 12H20.5L15 26H10Z" fill="#FFFFFF" />
-            <path d="M28 12V23.5C28 24.8807 26.8807 26 25.5 26H17.5L23 12H28Z" fill="#FFFFFF" fill-opacity="0.88" />
-          </svg>
-          <div>
-            <div class="font-extrabold text-lg text-[#FFFFFF]">
-              {BRAND_ASSETS.wordmarkText}
+        <div class="flex items-center gap-3.5">
+          <BrandLogoMark idPrefix="footer" class="w-12 h-auto shrink-0" variant="dark" />
+          <div class="flex flex-col justify-center">
+            <div class="font-extrabold text-lg tracking-[-0.02em] leading-none text-[#FFFFFF]">
+              Winning House
             </div>
-            <div class="text-xs text-[#A1A1AA]">
-              {COMPANY_PROFILE.legalEntity}
+            <div class="text-xs font-medium tracking-[0.01em] text-[#A1A1AA] mt-1 leading-snug">
+              Flexible, Communicative, No Extra Cost
             </div>
           </div>
         </div>
@@ -101,7 +97,7 @@ import { BRAND_ASSETS } from '../../data/assets';
           </li>
           <li>
             <a href="/klien/" class="inline-flex items-center min-h-[44px] w-full text-[#D4D4D8] hover:text-[#FFFFFF] font-medium">
-              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Portofolio 9 Brand Klien
+              <span class="text-[#FF7A66] font-bold mr-1.5">/</span> Portofolio 10 Brand Klien
             </a>
           </li>
           <li>

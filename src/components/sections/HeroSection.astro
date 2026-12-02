@@ -5,11 +5,11 @@ import { HERO_SLIDES } from '../../data/assets';
 
 <section
   aria-label="Hero Fulfillment Winning House"
-  class="relative bg-[#F6F6F7] pt-3 pb-6 sm:py-8 md:min-h-[780px] lg:min-h-[730px] flex items-center overflow-hidden"
+  class="relative bg-[#F6F6F7] hero-viewport-fit py-4 sm:py-6 lg:py-8 flex items-center overflow-x-clip"
 >
   <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 relative">
     <!-- Top DockSync Eyebrow Bar (z-30: Always above background image) -->
-    <div class="relative z-30 flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2 sm:mb-4">
+    <div class="relative z-30 flex flex-wrap items-center gap-2.5 sm:gap-3 mb-2 sm:mb-3 lg:mb-4">
       <span class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#141414] text-[#FFFFFF] shrink-0">
         <ShieldCheck class="w-4 h-4" stroke-width={2} aria-hidden="true" />
       </span>
@@ -24,16 +24,16 @@ import { HERO_SLIDES } from '../../data/assets';
 
     <!-- Monumental Full-Width Display Word (z-30: Always ON TOP of the 3D background image, never cut off) -->
     <div
-      class="relative z-30 display-banner-word w-full text-[clamp(2.35rem,10.2vw,9.15rem)] leading-[0.88] tracking-[-0.03em] select-none mb-3 sm:mb-5 lg:mb-6 pointer-events-none"
+      class="relative z-30 display-banner-word w-full text-[clamp(2.35rem,10.2vw,9.15rem)] leading-[0.88] tracking-[-0.03em] select-none mb-2.5 sm:mb-4 lg:mb-5 pointer-events-none"
       aria-hidden="true"
     >
       FULFILLMENT
     </div>
 
     <!-- Lower Hero Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end lg:min-h-[360px]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-end lg:min-h-[clamp(300px,42dvh,400px)]">
       <!-- Left Editorial Offer Column (z-30: Always above background image) -->
-      <div class="lg:col-span-5 space-y-3.5 sm:space-y-4 lg:pb-8 relative z-30">
+      <div class="lg:col-span-5 space-y-3 sm:space-y-4 lg:pb-6 relative z-30">
         <h1 class="text-2xl sm:text-3xl lg:text-[38px] font-bold text-[#C83E2B] leading-[1.12]">
           Jasa Fulfillment E-Commerce Jakarta &amp; Surabaya.
         </h1>
@@ -64,7 +64,7 @@ import { HERO_SLIDES } from '../../data/assets';
       <div
         id="hero-isometric-stage"
         aria-live="polite"
-        class="lg:col-span-7 relative lg:absolute lg:right-[-2%] lg:bottom-8 lg:w-[64%] xl:w-[62%] z-10 pointer-events-none"
+        class="lg:col-span-7 relative lg:absolute lg:right-[-4%] xl:right-[-5%] lg:top-1/2 lg:-translate-y-1/2 lg:w-[66%] xl:w-[68%] z-10 pointer-events-none"
       >
         {HERO_SLIDES.map((slide, idx) => (
           <div
@@ -78,10 +78,10 @@ import { HERO_SLIDES } from '../../data/assets';
               alt={slide.alt}
               width={slide.width}
               height={slide.height}
-              loading="eager"
+              loading={idx === 0 ? 'eager' : 'lazy'}
               fetchpriority={idx === 0 ? 'high' : 'auto'}
               decoding="async"
-              class="w-full h-[210px] sm:h-[310px] md:h-[360px] lg:h-[460px] object-contain object-center lg:object-right-bottom block select-none"
+              class="w-full h-[clamp(200px,29dvh,290px)] sm:h-[clamp(260px,36dvh,360px)] lg:h-[clamp(440px,68dvh,640px)] xl:h-[clamp(500px,74dvh,700px)] object-contain object-center lg:object-right block select-none"
             />
           </div>
         ))}
@@ -90,13 +90,16 @@ import { HERO_SLIDES } from '../../data/assets';
       <!-- Right-Bottom Slider Control Dock (z-30: Sits cleanly at bottom-right of Hero) -->
       <div class="lg:col-span-7 lg:col-start-6 flex items-center justify-between lg:justify-end gap-3 relative z-30">
         <div class="flex items-center gap-2.5 bg-[#FFFFFF]/90 backdrop-blur-[8px] rounded-full px-4 py-2 shadow-[0_2px_10px_rgba(17,17,19,0.04)]">
-          <div class="flex items-center gap-1.5" aria-label="Indikator Slide">
+          <div class="flex items-center gap-1.5" role="group" aria-label="Indikator Slide">
             {HERO_SLIDES.map((slide, idx) => (
-              <span
+              <button
+                type="button"
                 data-hero-dot={idx}
+                aria-label={`Slide ${idx + 1}: ${slide.shortTab}`}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
                 title={slide.title}
                 class:list={[
-                  'h-2 rounded-full transition-colors duration-150 cursor-pointer',
+                  'h-2 rounded-full transition-[width,background-color] duration-150 cursor-pointer border-0 p-0',
                   idx === 0 ? 'w-6 bg-[#C83E2B]' : 'w-2 bg-[#D4D4D8] hover:bg-[#71717A]',
                 ]}
               />
@@ -131,10 +134,8 @@ import { HERO_SLIDES } from '../../data/assets';
 </section>
 
 <script>
-  import { gsap } from 'gsap';
-
   const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
-  const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-dot]'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
   const prevBtn = document.getElementById('hero-slide-prev');
   const nextBtn = document.getElementById('hero-slide-next');
   const titleEl = document.getElementById('hero-slide-title');
@@ -162,6 +163,7 @@ import { HERO_SLIDES } from '../../data/assets';
 
     dots.forEach((dot, idx) => {
       const isSelected = idx === activeIdx;
+      dot.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
       dot.classList.toggle('w-6', isSelected);
       dot.classList.toggle('bg-[#C83E2B]', isSelected);
       dot.classList.toggle('w-2', !isSelected);
@@ -170,13 +172,13 @@ import { HERO_SLIDES } from '../../data/assets';
 
     if (!prefersReducedMotion) {
       const img = targetSlide.querySelector('img');
-      if (img) {
-        gsap.fromTo(
-          img,
-          { opacity: 0, y: 10, scale: 0.985 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-        );
-      }
+      img?.animate(
+        [
+          { opacity: 0, transform: 'translateY(10px) scale(0.985)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+      );
     }
   }
 
